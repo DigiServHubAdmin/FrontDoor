@@ -1,0 +1,33 @@
+<fieldset class="row" *ngIf="common.statusArray.indexOf(ParentFormGroup.value.Status)>=2">
+    <!-- [disabled]="common.statusArray.indexOf(ParentFormGroup.value.Status)>=3"  -->
+    <div class="col-md-12">
+        <div class="row" data-bs-toggle="collapse" href="#triageStatus" role="button" aria-expanded="false">
+            <div class="col-md-12 header">
+                <h1>Triage Details</h1>
+            </div>
+        </div>
+        <div class="row zen-section g-2" id="triageStatus" [ngClass]="{'collapse':common.statusArray.indexOf(ParentFormGroup.value.Status)!==2}">
+            <zen-select class="col-md-3" controlKey="SubStatus" controlKL="Triage Status" [controlSource]="common.dd.TriageStatus" *ngIf="ParentFormGroup.value.Status === 'Triage'"></zen-select>
+            <zen-select class="col-md-3" controlKey="Queue" controlKL="Queue" [controlSource]="common.dd.Queues" *ngIf="ParentFormGroup.value.SubStatus !=='Assigned To Triage' && ParentFormGroup.value.SubStatus !=='Reject By Triage'"></zen-select>
+            <zen-select class="col-md-3" controlKey="ActivityLevel" controlKL="Activity Level" [controlSource]="common.dd.ActivityLevel" *ngIf="ParentFormGroup.value.SubStatus !=='Assigned To Triage' && ParentFormGroup.value.SubStatus !=='Reject By Triage'"></zen-select>
+
+            <zen-user class="col-md-3" controlKey="AcknowledgedBy" controlKL="Acknowledged By" *ngIf="ParentFormGroup.value.AcknowledgedBy"></zen-user>
+            <!-- <zen-input class="col-md-3" controlKey="AcknowledgedDate"  *ngIf="ParentFormGroup.value.AcknowledgedDate" controlType="date"></zen-input> -->
+
+            <zen-user class="col-md-3" controlKey="AssignedBy" controlKL="Assigned By" *ngIf="ParentFormGroup.value.AssignedBy"></zen-user>
+            <zen-input class="col-md-3" controlKey="AssignedDate" *ngIf="ParentFormGroup.value.AssignedDate" controlType="date"></zen-input>
+            
+            <zen-user class="col-md-3" controlKey="Assignee" controlKL="Assignee"
+            *ngIf="ParentFormGroup.value.SubStatus !=='Assigned To Triage' && ParentFormGroup.value.SubStatus !=='Acknowledged By Triage' && ParentFormGroup.value.SubStatus !=='Reject By Triage'"></zen-user>
+
+            <!-- <button class="zen-btn zen-btn-primary" type="button" (click)="suggest()">
+                <zen-icon [iconName]="'submit'" class="zen-btn-icon"  role="button" [size]="30" aria-label="ADD"></zen-icon>
+                <div class="zen-btn-text">SUGGEST</div>
+            </button> -->
+            <button class="zen-btn zen-btn-primary" type="button" (click)="action()">
+                <zen-icon [iconName]="'submit'" class="zen-btn-icon"  role="button" [size]="30" aria-label="ADD"></zen-icon>
+                <div class="zen-btn-text">ACTION</div>
+            </button>
+        </div>
+    </div>
+</fieldset>

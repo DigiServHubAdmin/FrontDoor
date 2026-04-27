@@ -1,0 +1,85 @@
+<ng-container #container></ng-container>
+<ng-template #defaultContent>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row">
+            <div class="col-md-1 text-center align-self-center">
+                <span class="zenIcon">
+                    <zen-icon  [iconName]="'home'" routerLink="../Home" role="button" [size]="30" aria-label="home"></zen-icon>
+                </span>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+
+            </div>
+            <div class="col-md-6 text-center align-self-center">
+            </div>
+            <div class="col-md-3 ">
+                <div class="form-group">
+                    <label for="searchText" class="small text-muted">Status</label>
+                    <input class="form-control form-control-sm" id="searchText" [(ngModel)]="varGroup.searchText">
+                </div>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <span class="zenIcon">
+                    <zen-icon [iconName]="'refresh'" (click)="ngOnInit()" role="button" [size]="30" aria-label="refresh"></zen-icon>
+                </span>
+            </div>
+        </div>
+    </zen-contentcard>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row row-cols-md-3 mx-auto">
+            <div class="col-md p-2"  *ngFor="let Items of varGroup.userGroups">
+                <div class="lexCard">
+                    <img src="./assets/svg/{{Items.Title}}.svg" class="card-img-top" width="340px" height="150px" alt="...">
+                    <div class="card-body" (click)="loadRequestForm(Items);"  role="button">
+                        <h4 class="text-muted text-truncate py-2"><strong>{{Items.Title}}</strong></h4>
+                        <p class="card-text bulletinBody">{{Items.Description}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </zen-contentcard>
+</ng-template>
+<ng-template #formContent>
+    <zen-form (close)="onClose()" (submit)="onSubmit()" additionalCSS="bg-white"  moduleName="Permissions" [title]="varGroup.selectedUserGroups.Title">
+        <fieldset class="row mx-auto">
+            <div class="form-floating col-md-6">
+                <input type="text" class="form-control" id="userName" placeholder="controlKey" [(ngModel)]="varGroup.newUser" (focus)="showSuggestions()" (blur)="hideSuggestions()" (ngModelChange)="this.searchUser($event)" autocomplete="off">
+                <label for="userName">User Name</label>
+                <div class="list-group overflow-auto" *ngIf="ShowSuggestedList">
+                    <a style="cursor: pointer;" *ngFor="let item of suggestedList"
+                        (click)="this.getUserID(item);"
+                        class="list-group-item ist-group-item-action bg-light">
+                        {{item.DisplayText}}</a>
+                </div>
+            </div>
+            <div class="col-md-2 text-center align-self-center">
+                <button (click)="adduser()"
+                  type="button" class="btn btn-secondary py-2">ADD</button>
+            </div>
+            <div class="col-md-12">
+                <table class="table table-hover w-100 mt-3" *ngIf="varGroup.userGroupMembers?.length>0">
+                    <thead class="text-info font-weight-bold">
+                        <tr>
+                            <th scope="col">User Id</th>
+                            <th scope="col">User Name</th>
+                            <th scope="col">Email Id</th>
+                            <th scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let Items of this.varGroup.userGroupMembers | orderBy: 'UserPrincipalName':true " role="button">
+                            <td>{{ Items.Id }}</td>
+                            <td scope="row"><span class="d-inline-block text-truncate" style="max-width: 280px;">{{Items.Title}}</span></td>
+                            <td>{{ Items.UserPrincipalName }}</td>
+                            <td>
+                                <a class="text-danger" (click)="deleteUser(Items.Id)">
+                                    <zen-icon  [iconName]="'delete'" role="button" [size]="30" aria-label="delete"></zen-icon>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </fieldset>
+    </zen-form>
+</ng-template>

@@ -1,0 +1,112 @@
+<ng-container #workloadcontainer></ng-container>
+<ng-template #defaultContent>
+    <!-- <zen-summarycard [SummaryItems]="varGroup.summaryItems" additionalCSS="mt-0"></zen-summarycard> -->
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row">
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" routerLink="../Home" >
+                    <zen-icon [iconName]="'home'" role="button" [size]="30" aria-label="home"></zen-icon>
+                    <div class="zen-btn-text">Home</div>
+                </button>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+            </div>
+            <div class="col-md-4 text-center align-self-center">
+            </div>
+            <div class="col-md-3">
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label for="searchText">Search</label>
+                    <input class="form-control" id="searchText" [(ngModel)]="varGroup.searchText" autocomplete="off">
+                </div>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" (click)="ngOnInit()">
+                    <zen-icon [iconName]="'refresh'" role="button" [size]="30" aria-label="refresh"></zen-icon>
+                    <div class="zen-btn-text">Refresh</div>
+                </button>
+            </div>
+        </div>
+    </zen-contentcard>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row row-cols-md-4 g-1" >
+            <div class="col" *ngFor="let Items of varGroup.allSMEs | filter:varGroup.searchText">
+                <div class="zen-card m-1">
+                    <div class="zen-card-body text-left">
+                        <div class="row text-muted w-100">
+                            <div class="col-md-4 text-center align-self-center">
+                                <img class="align-self-center img-thumbnail" onerror="this.src='./assets/svg/default.svg';"
+                                    src="/_layouts/15/userphoto.aspx?size=M&username={{Items.UserName?.EMail}}" width="80px" alt="">
+                            </div>
+                            <div class="col-md-8 align-self-center g-2">
+                                <h6 class="zen-card-title">{{Items.UserName?.Title}}</h6>
+                                <p class="text-left text-truncate mb-2">{{Items.UserName.EMail}}</p>
+                                <p class="text-left">
+                                    <span *ngFor="let tag of common.parse(Items.Languages)">
+                                        <span class="badge bg-primary text-center p-2 mx-1">{{tag.value}}</span>
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="zen-card-body w-100">
+                        <div class="row">
+                            <div class="col-sm-12 font-weight-bold text-muted">
+                                <label>Regions:</label>
+                                <div class="border rounded p-2 my-2" style="height: 35px;">
+                                    <span *ngFor="let tag of common.parse(Items.SupportRegions); let last = last">
+                                        <span class="text-muted mr-1">{{tag.value}}{{ !last ? ', ' : '' }}</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 font-weight-bold text-muted">
+                                <label>Expertise:</label>
+                                <div class="border rounded p-2 my-2" style="height: 80px; overflow-y: auto">
+                                    <span *ngFor="let tag of common.parse(Items.Expertise); let last = last">
+                                        <span class="text-muted mr-1">{{tag.value}}{{ !last ? ', ' : '' }}</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="border rounded text-center p-2 ">
+                                    <label>Open Requests</label>
+                                    <h3 class="font-weight-bolder">{{getOpenRequests(Items.UserNameId)}}</h3>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="border rounded text-center p-2">
+                                    <label>Estimated Hours</label>
+                                    <h3 class="font-weight-bolder">-</h3>
+                                </div>
+                            </div>
+                            <div class="col-md-12 text-center align-self-center mt-3">
+                                <button class="zen-btn zen-btn-primary" type="button" (click)="viewOpeRequests(Items)">
+                                    <zen-icon [iconName]="'submit'" role="button" [size]="30" aria-label="home"></zen-icon>
+                                    <div class="zen-btn-text">Details</div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </zen-contentcard>
+</ng-template>
+
+<ng-template #workloadformContent>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="col-12 p-4 my-3">
+            <span class="modulename float-end">{{varGroup.userName}}</span>
+        </div>
+        <zen-table [columns]="tableColumns" [data]="varGroup.userOpenRequests | filter: varGroup.searchText | formatDate:'SubmittedDate' | user: 'Requestor' | user: 'SourcingManager'" 
+        (rowClick)="viewRequestDetails($event)"  [pageSize]="10"></zen-table>
+        <div class="col-12 p-4 text-end">
+            <button class="zen-btn zen-btn-danger" type="button" (click)="loadDefaultContent()">
+                <zen-icon class="zen-btn-icon" iconName="back" [size]=25></zen-icon>
+                <div class="zen-btn-text">Close</div>
+            </button>
+        </div>
+    </zen-contentcard>
+</ng-template>
+<!-- <ng-template #workloadrequestform></ng-template> -->

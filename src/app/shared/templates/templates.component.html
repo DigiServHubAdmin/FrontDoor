@@ -1,0 +1,179 @@
+<ng-container #container></ng-container>
+<ng-template #defaultContent>
+    <zen-summarycard [SummaryItems]="varGroup.summaryItems" additionalCSS="mt-0"></zen-summarycard>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row">
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" routerLink="../Home" >
+                    <zen-icon [iconName]="'home'" role="button" [size]="30" aria-label="home"></zen-icon>
+                    <div class="zen-btn-text">Home</div>
+                </button>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" (click)="createRequest()">
+                    <zen-icon [iconName]="'submit'" role="button" [size]="30" aria-label="sumit"></zen-icon>
+                    <div class="zen-btn-text">ADD</div>
+                </button>
+            </div>
+            <div class="col-md-4 text-center align-self-center">
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="AgreementType" class="small text-muted">Agreement Type</label>
+                    <select class="form-select form-select-sm" id="AgreementType" [(ngModel)]="varGroup.AgreementType">
+                        <option value="">All</option>
+                        <option *ngFor=" let Items of common.dd.AgreementType" value="{{Items.value}}">{{Items.value}}
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label for="searchText" class="small text-muted">Search</label>
+                    <input class="form-control form-control-sm" id="searchText" [(ngModel)]="varGroup.searchText" autocomplete="off">
+                </div>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" (click)="ngOnInit()">
+                    <zen-icon [iconName]="'refresh'" role="button" [size]="30" aria-label="refresh"></zen-icon>
+                    <div class="zen-btn-text">Refresh</div>
+                </button>
+            </div>
+        </div>
+    </zen-contentcard>
+    <zen-contentcard additionalCSS="bg-white">
+        <zen-tab [tabs]=tabs defaultActiveTab="Template Library" [tabContentTemplates]=[activeRequests,completedRequests]>
+            <ng-template #activeRequests>
+                <div class="row row-cols-md-3 g-1">
+                    <div class="col" *ngFor="let Items of varGroup.TemplateLibrary | filter:varGroup.searchText| filterCol:'AgreementType': varGroup.AgreementType">
+                        <div class="zen-card exclude-effect m-1">
+                            <div class="zen-card-body font-weight-bold text-muted">
+                                <div class="row text-muted" role="button" (click)="updateViewCount(Items);">
+                                    <div class="form-group col-md-2 text-center align-self-center">
+                                        <img src="/assets/svg/{{Items.AttachmentFiles[0].ServerRelativeUrl | filename}}.png" width="40" alt="">
+                                    </div>
+                                    <div class="form-group col-md-8 align-self-center text-left">
+                                        <h6 class="font-weight-bold text-left text-truncate">{{Items.Title}}</h6>
+                                        <small class="font-weight-bold">
+                                          Version: {{Items.ItemVersion}} |
+                                          <zen-icon [iconName]="'viewdoc'" [size]="20" aria-label="viewdoc"></zen-icon>
+                                          {{Items.ViewCount }} Views
+                                        </small>
+                                        <p class="mb-0">
+                                          <small class="font-weight-bold">Language: {{Items.Language}} | Region:
+                                            {{Items.Region}}</small>
+                                        </p>
+                                        <p class="mb-0">
+                                          <small>Published By {{Items.Author.Title}} on {{Items.Created | date}}</small>
+                                        </p>
+                                    </div>
+                                    <div class="form-group col-md-2 text-right align-self-center" role="button"
+                                        (click)="updateViewCount(Items);">
+                                        <a href="{{Items.AttachmentFiles[0].ServerRelativeUrl}}"
+                                            target="_blank">
+                                            <zen-icon [iconName]="'viewdoc-1'" [size]="30" aria-label="viewdoc"></zen-icon>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ng-template>
+            <ng-template #completedRequests>
+                <div class="row row-cols-md-3 g-1"  style="min-height: 250px; max-height: 500px;overflow-y: auto;">
+                    <div class="col" *ngFor="let Items of varGroup.ClauseLibrary | filter:varGroup.searchText| filterCol:'AgreementType': varGroup.AgreementType">
+                        <div class="zen-card exclude-effect m-1">
+                            <div class="zen-card-body text-muted">
+                                <div class="row m-1 text-muted" role="button" (click)="loadRequestForm(Items);">
+                                    <div class="col-md-12 text-left">
+                                        <h6 class="font-weight-bold text-left text-truncate">{{Items.Title}} </h6>
+                                    </div>
+                                    <div
+                                        class="col-md-12 align-self-center text-left h-100 ">
+                                        <div class="p text-truncate text-wrap" [innerHtml]="Items.Description" style="height:100px;"></div>
+                                    </div>
+                                    <div class="col-md-6 align-self-center text-start pt-1">
+                                        <small class="font-weight-bold">
+                                            <zen-icon [iconName]="'person'" [size]="20" aria-label="view"></zen-icon>
+                                            {{Items.Author.Title}}</small>
+                                    </div>
+                                    <div class="col-md-6 align-self-center text-end pt-1">
+                                        <small class="font-weight-bold">
+                                            <zen-icon [iconName]="'viewdoc'" [size]="20" aria-label="view"></zen-icon>
+                                            {{Items.ViewCount}} Views |
+                                            {{Items.Created | dateAgo}}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ng-template>
+        </zen-tab>
+    </zen-contentcard>
+</ng-template>
+<ng-template #formContent>
+    <zen-form (close)="onClose()" (submit)="onSubmit()" additionalCSS="bg-white" 
+    [title]="CTLibraryForm.value.Title" [id]="CTLibraryForm.value.Id" moduleName="Clause & Template Library" [formGroup]="CTLibraryForm">
+        <fieldset class="row mx-auto g-2">
+            <div class="col-md-12">
+                <div class="row" data-bs-toggle="collapse" href="#requestorDetails" role="button" aria-expanded="false">
+                    <div class="col-md-12 header">
+                        <h1>Basic Details</h1>
+                    </div>
+                </div>
+                <div class="row zen-section g-2" id="requestorDetails" >
+                    <zen-input class="col-md-5" controlKey="Title" controlKL="Title"></zen-input>
+                    <zen-select class="col-md-3" controlKey="Category" controlKL="Category" [controlSource]="common.dd.CTCategory"></zen-select>
+                    <zen-user class="col-md-3" controlKey="Owner" controlKL="Owner"></zen-user>
+                    <zen-select class="col-md-4" controlKey="AgreementType" controlKL="AgreementType" [controlSource]="common.dd.AgreementType"></zen-select>
+                    <zen-input class="col-md-2" controlKey="ItemVersion" controlKL="Item Version" controlType="number"></zen-input>
+                    <zen-select class="col-md-3" controlKey="TargetModule" controlKL="Target Module" [controlSource]="common.dd.TargetModule"></zen-select>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset class="row" [formGroup]="CTLibraryForm" *ngIf="CTLibraryForm.value.Category ==='Template'">
+            <div class="col-md-12">
+                <div class="row" data-bs-toggle="collapse" href="#templatelibrary" role="button" aria-expanded="false">
+                    <div class="col-md-12 header">
+                        <h1>Template Library</h1>
+                    </div>
+                </div>
+                <div class="row zen-section g-2" id="templatelibrary" [formGroup]="CTLibraryForm" [ngClass]="{'collapse':CTLibraryForm.value.Category !=='Template'}">
+                    <zen-select class="col-md-2" controlKey="Region" controlKL="Region" [controlSource]="common.dd.Region" ></zen-select>
+                    <zen-select class="col-md-2" controlKey="Language" controlKL="Language" [controlSource]="common.dd.Language" *ngIf="CTLibraryForm.value.Category ==='Template'"></zen-select>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset class="row" [formGroup]="CTLibraryForm" *ngIf="CTLibraryForm.value.Category ==='Clause'">
+            <div class="col-md-12">
+                <div class="row" data-bs-toggle="collapse" href="#clauselibrary" role="button" aria-expanded="false">
+                    <div class="col-md-12 header">
+                        <h1>Clause Library</h1>
+                    </div>
+                </div>
+                <div class="row zen-section g-2" id="clauselibrary" [formGroup]="CTLibraryForm" [ngClass]="{'collapse':CTLibraryForm.value.Category !== 'Clause'}">
+                    
+                    <zen-textarea class="col-md-12" controlKey="Description" controlKL="Description"></zen-textarea>
+                    <zen-textarea class="col-md-6" controlKey="Standard" controlKL="Standard"></zen-textarea>
+                    <zen-textarea class="col-md-6" controlKey="ReviewerGuidelines" controlKL="Reviewer Guidelines"></zen-textarea>
+                    <zen-textarea class="col-md-6" controlKey="FallbackPosition" controlKL="Fallback Position"></zen-textarea>
+                    <zen-textarea class="col-md-6" controlKey="Comments" controlKL="Comments"></zen-textarea>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset class="row mx-auto alignChat">
+            <div class="col-md-3 align-self-center">
+                <button class="zen-btn zen-btn-long zen-btn-primary" type="button" (click)="viewAttachmentDetails()">
+                    <zen-icon [iconName]="'attachment'" class="zen-btn-icon"  role="button" [size]="30" aria-label="Home"></zen-icon>
+                    <div class="zen-btn-text">Attachment</div>
+                </button>
+            </div>
+        </fieldset>
+    </zen-form>
+</ng-template>
+<zen-clauselibrary></zen-clauselibrary>
+
+
+

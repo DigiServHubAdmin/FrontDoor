@@ -1,0 +1,117 @@
+<div [formGroup]="parentForm">
+<div class="row row-cols-md-4 g-3 mx-auto"  *ngIf="parentForm.value.Status === 'Triage'">
+    <label class="col h-100 my-1"  *ngFor="let Items of TriageStatus">
+        <input class="radio-input" type="radio" name="SubStatus" formControlName="SubStatus" [value]=Items.value (change)="TriageSValue()">
+        <span class="radio-tile">
+            <span class="radio-icon">
+                <zen-icon class="zen-btn-icon" [iconName]="Items.icon" [size]=50></zen-icon>
+            </span>
+            <span class="radio-label">{{Items.value}}</span>
+        </span>
+    </label>
+</div>
+<div class="row row-cols-md-4 g-3 mx-auto" *ngIf="parentForm.value.Status === 'Assigned'">
+    <label class="col h-100 my-1"  *ngFor="let Items of AssignedStatus">
+        <input class="radio-input" type="radio" name="SubStatus" formControlName="SubStatus" [value]=Items.value (change)="AssignedSValue()">
+        <span class="radio-tile">
+            <span class="radio-icon">
+                <zen-icon class="zen-btn-icon" [iconName]="Items.icon" [size]=50></zen-icon>
+            </span>
+            <span class="radio-label">{{Items.value}}</span>
+        </span>
+    </label>
+</div>
+<div class="row row-cols-md-4 g-3 mx-auto" *ngIf="parentForm.value.Status === 'In Progress'">
+    <label class="col h-100 my-1"  *ngFor="let Items of InProgressStatus">
+        <input class="radio-input" type="radio" name="SubStatus" formControlName="SubStatus" [value]=Items.value (change)="InProgressSValue()">
+        <span class="radio-tile">
+            <span class="radio-icon">
+                <zen-icon class="zen-btn-icon" [iconName]="Items.icon" [size]=50></zen-icon>
+            </span>
+            <span class="radio-label">{{Items.value}}</span>
+        </span>
+    </label>
+</div>
+<div class="row row-cols-md-4 g-3 mx-auto" *ngIf="parentForm.value.Status === 'Quality Check'">
+    <label class="col h-100 my-1"  *ngFor="let Items of QCStatus">
+        <input class="radio-input" type="radio" name="SubStatus" formControlName="SubStatus" [value]=Items.value (change)="QCSValue()">
+        <span class="radio-tile">
+            <span class="radio-icon">
+                <zen-icon class="zen-btn-icon" [iconName]="Items.icon" [size]=50></zen-icon>
+            </span>
+            <span class="radio-label">{{Items.value}}</span>
+        </span>
+    </label>
+    <!--  -->
+</div>
+<div class="row g-3 mx-auto my-2"  *ngIf="parentForm.value.Status === 'Triage' && (parentForm.value.SubStatus === 'Acknowledged By Triage' || parentForm.value.SubStatus === 'Assigned To SME' || parentForm.value.SubStatus === 'On-Hold By Triage')">
+    <div class="form-floating col-md-3">
+        <select class="form-select" id="Queues" formControlName="Queue" (change)="TriageSValue()">
+            <option value="" disabled>Select an option</option>
+            <option *ngFor="let Items of common.dd.Queues" [value]='Items.value'>{{Items.value}}</option>
+        </select>
+        <label for="Queues">Queue</label>
+    </div>
+    <div class="form-floating col-md-3">
+        <select class="form-select" id="ActivityLevel" formControlName="ActivityLevel" (change)="TriageSValue()">
+            <option value="" disabled>Select an option</option>
+            <option *ngFor="let Items of common.dd.ActivityLevel" [value]='Items.value'>{{Items.value}}</option>
+        </select>
+        <label for="ActivityLevel">Activity Level</label>
+    </div>
+</div>
+<div class="row row-cols-md-3 g-3 mx-auto mt-3"  *ngIf="parentForm.value.Status === 'Triage' && parentForm.value.SubStatus === 'Assigned To SME' && parentForm.value.Queue">
+    <label class="col h-100 my-1"  *ngFor="let Items of varGroup.allSMEs">
+        <input class="radio-input" type="radio" name="Assignee" formControlName="Assignee" [value]=Items.UserName?.Title (change)="selectedSME(Items)">
+        <span class="radio-tile">
+            <span class="radio-icon">
+                <img class="align-self-center img-thumbnail img-width" onerror="this.src='./assets/svg/default.svg';"
+                    src="{{pnp.baseUrl}}/_layouts/15/userphoto.aspx?size=S&username={{Items.UserName?.EMail}}" width="50px" alt="">
+            </span>
+            <span class="radio-label">{{Items.UserName?.Title}}</span>
+            <div class="forecast">
+                <div class="my-1" [title]="Items.AutomaticReplies">
+                    <span>Availability</span>
+                    <span>{{Items.IsAvailable ? 'Yes' : 'No'}}</span>
+                </div>
+                <div class="separator"></div>
+                <div class="my-1">
+                    <span>Estimated Efforts</span>
+                    <span>-</span>
+                </div>
+                <div class="separator"></div>
+                <div class="my-1">
+                    <span>Open Requests</span>
+                    <span>{{getOpenRequests(Items.UserNameId)}}</span>
+                </div>
+                <div class="separator"></div>
+                <div class="my-1">
+                    <span>Workstreams Supported</span>
+                    <span>-</span>
+                </div>
+            </div>
+        </span>
+    </label>
+</div>
+
+<div class="row g-3 mx-auto my-2">
+    <div class="form-floating col-md-4" *ngIf="parentForm.value.SubStatus === 'Review Completed'">
+        <select class="form-select" id="Complexity" formControlName="Complexity" (change)="InProgressSValue()">
+            <option value="" disabled>Select an option</option>
+            <option *ngFor="let Items of common.dd.Complexity" [value]='Items.value'>{{Items.value}}</option>
+        </select>
+        <label for="Complexity">Complexity</label>
+    </div>
+    <div class="form-floating col-md-4" *ngIf="parentForm.value.SubStatus === 'Review Completed'">
+        <input class="form-control" id="EffortsInHours" type="number" formControlName="EffortsInHours" (change)="InProgressSValue()">
+        <label for="EffortsInHours">Efforts (In Hours)</label>
+    </div>
+    <div class="form-floating col-md-4" *ngIf="parentForm.value.SubStatus === 'Pending With'">
+        <select class="form-select" id="PendingWith" formControlName="PendingWith" (change)="InProgressSValue()">
+            <option value="" disabled>Select an option</option>
+            <option *ngFor="let Items of common.dd.PendingWith" [value]='Items.value'>{{Items.value}}</option>
+        </select>
+        <label for="PendingWith">Pending With</label>
+    </div>
+</div>
+</div>

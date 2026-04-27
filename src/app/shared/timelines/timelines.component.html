@@ -1,0 +1,93 @@
+<div class="container">
+    <div class="card border-0">
+      <div class="card-body">
+        <div class="steps d-flex flex-wrap flex-sm-nowrap justify-content-between padding-top-2x padding-bottom-1x">
+          <div class="step" #Progress>
+            <div class="step-icon-wrap">
+              <div class="step-icon">
+                <zen-icon [iconName]="'create'" role="button" [size]="30" aria-label="ADD"></zen-icon>
+              </div>
+            </div>
+            <h4 class="step-title">Request Created</h4>
+            <p class="small m-0 p-0 mb-lg-0">{{ParentFormGroup.value.SubmittedDate | date : 'medium'}}</p>
+          </div>
+          <div class="step" #Progress>
+            <div class="step-icon-wrap">
+              <div class="step-icon">
+                <div class="step-icon">
+                    <zen-icon [iconName]="'triage'" role="button" [size]="30" aria-label="ADD"></zen-icon>
+                </div>
+              </div>
+            </div>
+            <h4 class="step-title">Triage Team</h4>
+            <p class="small m-0 p-0 mb-lg-0">{{ParentFormGroup.value.AcknowledgedDate | date : 'medium'}}</p>
+          </div>
+          <div class="step" #Progress>
+            <div class="step-icon-wrap">
+              <div class="step-icon">
+                <div class="step-icon">
+                    <zen-icon [iconName]="'legalpro'" role="button" [size]="30" aria-label="ADD"></zen-icon>
+                </div>
+              </div>
+            </div>
+            <h4 class="step-title">Assignee</h4>
+            <p class="small m-0 p-0 mb-lg-0">{{ParentFormGroup.value.AAcknowledgedDate | date : 'medium'}}</p>
+          </div>
+          <div class="step" #Progress>
+            <div class="step-icon-wrap">
+              <div class="step-icon">
+                <div class="step-icon">
+                    <zen-icon [iconName]="'inprogress'" role="button" [size]="30" aria-label="ADD"></zen-icon>
+                </div>
+              </div>
+            </div>
+            <h4 class="step-title">In Progress</h4>
+            <p class="small m-0 p-0 mb-lg-0">{{ParentFormGroup.value.InProgressDate | date : 'medium'}}</p>
+          </div>
+          <div class="step" #Progress>
+            <div class="step-icon-wrap">
+              <div class="step-icon">
+                <div class="step-icon">
+                    <zen-icon [iconName]="'inprogress'" role="button" [size]="30" aria-label="ADD"></zen-icon>
+                </div>
+              </div>
+            </div>
+            <h4 class="step-title">Quality Check</h4>
+            <p class="small m-0 p-0 mb-lg-0">{{ParentFormGroup.value.QualityCheckDate | date : 'medium'}}</p>
+          </div>
+          <div class="step" #Progress>
+            <div class="step-icon-wrap">
+              <div class="step-icon">
+                <div class="step-icon">
+                    <zen-icon [iconName]="'completed'" role="button" [size]="30" aria-label="ADD"></zen-icon>
+                </div>
+              </div>
+            </div>
+            <h4 class="step-title">Completed</h4>
+            <p class="small m-0 p-0 mb-lg-0">{{ParentFormGroup.value.CompletedDate | date : 'medium'}}</p>
+          </div>
+        </div>
+        <div
+          class="d-flex flex-wrap flex-sm-nowrap justify-content-between py-3 px-2 bg-light border rounded mt-3 shadow-sm text-primary fw-bold">
+          <div class="w-100 text-center py-1 px-2"><span class="text-medium">
+            Request ID:</span>
+            {{ParentFormGroup.value.Id}}</div>
+          <div class="w-100 text-center py-1 px-2"><span class="text-medium">
+            Status:</span>
+            {{ParentFormGroup.value.Status}}</div>
+          <div class="w-100 text-center py-1 px-2"><span class="text-medium">
+            Sub Status:</span>
+            {{ParentFormGroup.value.SubStatus}}
+            <span class="small text-danger fw-bold"
+              *ngIf="ParentFormGroup.value.SubStatus =='On-Hold By Triaging Team' || ParentFormGroup.value.SubStatus =='On-Hold By LegalPro'"><br/>
+              Pending With: {{ParentFormGroup.value.PendingWith}}</span>
+          </div>
+          <div class="w-100 text-center py-1 px-2"><span class="text-medium">
+            Due Date:</span>
+            {{ParentFormGroup.value.DueDate | date}}</div>
+          <div class="w-100 text-center py-1 px-2" *ngIf="ParentFormGroup.value.LegalPro"><span class="text-medium">
+              Resource:</span> {{ParentFormGroup.value.LegalPro}}</div>
+        </div>
+      </div>
+    </div>
+  </div>

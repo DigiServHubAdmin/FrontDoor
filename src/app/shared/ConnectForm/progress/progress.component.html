@@ -1,0 +1,277 @@
+<div class="zen-section row-container bg-white g-2 h-100">
+    <fieldset class="row">
+        <div class="col-md-12">
+            <div class="row" data-bs-toggle="collapse" href="#Insights" role="button" aria-expanded="true">
+                <div class="col-md-12 header">
+                    <h1>Insights</h1>
+                </div>
+            </div>
+            <div class="row g-2" id="Insights">
+                <div class="list-group text-left">
+                    <a class="list-group-item bg-transparent border-0" *ngIf="ParentFormGroup.value.Queue">
+                        <div class="row p-0">
+                            <div class="col-md-2 text-center align-self-center icon">
+                                <zen-icon class="icon" [iconName]="'queue'" [size]="35" aria-label="chat"></zen-icon>
+                            </div>
+                            <div class="col-md-10 text-truncate">
+                                <div class="row p-0">
+                                    <div class="col-md-12 text-truncate">
+                                        <label>Queue</label>
+                                    </div>
+                                    <div class="col-md-12 text-truncate ">
+                                        <small class="fw-bold text-muted">{{ParentFormGroup.value.Queue }}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <a class="list-group-item bg-transparent border-0" *ngIf="ParentFormGroup.value.ActivityLevel">
+                        <div class="row p-0">
+                            <div class="col-md-2 text-center align-self-center icon">
+                                <zen-icon class="icon" [iconName]="'activity'" [size]="35" aria-label="chat"></zen-icon>
+                            </div>
+                            <div class="col-md-10 text-truncate">
+                                <div class="row p-0">
+                                    <div class="col-md-12 text-truncate">
+                                        <label>Activity Level</label>
+                                    </div>
+                                    <div class="col-md-12 text-truncate">
+                                        <small class="fw-bold text-muted">{{ParentFormGroup.value.ActivityLevel }}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <div class="separator"></div>
+                    <a class="list-group-item bg-transparent border-0" *ngIf="ParentFormGroup.value.AcknowledgedBy">
+                        <div class="row p-0">
+                            <div class="col-md-2 text-center align-self-center icon">
+                                <span class="radio-icon">
+                                    <img class="align-self-center rounded" onerror="this.src='./assets/svg/default.svg';"
+                                        src="{{pnp.baseUrl}}/_layouts/15/userphoto.aspx?size=S&username={{ParentFormGroup.value.AcknowledgedByEMail }}" width="30px" alt="">
+                                </span>
+                            </div>
+                            <div class="col-md-10 text-truncate">
+                                <div class="row p-0">
+                                    <div class="col-md-12 text-truncate">
+                                        <label>Acknowledged By</label>
+                                    </div>
+                                    <div class="col-md-12 text-truncate">
+                                        <small class="fw-bold text-muted">{{ParentFormGroup.value.AcknowledgedBy }} |
+                                            {{ParentFormGroup.value.AcknowledgedDate | date:'long'}}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <a class="list-group-item bg-transparent border-0" *ngIf="ParentFormGroup.value.AssignedBy">
+                        <div class="row p-0">
+                            <div class="col-md-2 text-center align-self-center icon">
+                                <span class="radio-icon">
+                                    <img class="align-self-center rounded" onerror="this.src='./assets/svg/default.svg';"
+                                        src="{{pnp.baseUrl}}/_layouts/15/userphoto.aspx?size=S&username={{ParentFormGroup.value.AssignedByEMail }}" width="30px" alt="">
+                                </span>
+                            </div>
+                            <div class="col-md-10 text-truncate">
+                                <div class="row p-0">
+                                    <div class="col-md-12 text-truncate">
+                                        <label>Assigned By</label>
+                                    </div>
+                                    <div class="col-md-12 text-truncate">
+                                        <small class="fw-bold text-muted">{{ParentFormGroup.value.AssignedBy }} |
+                                            {{ParentFormGroup.value.AssignedDate | date:'long'}}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <a class="list-group-item bg-transparent border-0" *ngIf="ParentFormGroup.value.Assignee ">
+                        <div class="row p-0">
+                            <div class="col-md-2 text-center align-self-center icon">
+                                <span class="radio-icon">
+                                    <img class="align-self-center rounded" onerror="this.src='./assets/svg/default.svg';"
+                                        src="{{pnp.baseUrl}}/_layouts/15/userphoto.aspx?size=S&username={{ParentFormGroup.value.AssigneeEMail }}" width="30px" alt="">
+                                </span>
+                            </div>
+                            <div class="col-md-10 text-truncate">
+                                <div class="row p-0">
+                                    <div class="col-md-12 text-truncate">
+                                        <label>Assigned To</label>
+                                    </div>
+                                    <div class="col-md-12 text-truncate">
+                                        <small class="fw-bold text-muted">{{ParentFormGroup.value.Assignee }} |
+                                            {{ParentFormGroup.value.AssignedDate | date:'long'}}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <a class="list-group-item bg-transparent border-0" *ngIf="ParentFormGroup.value.AAcknowledgedDate">
+                        <div class="row p-0">
+                            <div class="col-md-2 text-center align-self-center icon">
+                                <zen-icon class="icon" [iconName]="'calendar'" [size]="30" aria-label="chat"></zen-icon>
+                            </div>
+                            <div class="col-md-10 text-truncate">
+                                <div class="row p-0">
+                                    <div class="col-md-12 text-truncate">
+                                        <label>SME Acknowledged On</label>
+                                    </div>
+                                    <div class="col-md-12 text-truncate">
+                                        <small class="fw-bold text-muted">{{ParentFormGroup.value.AAcknowledgedDate | date:'long'}}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <a class="list-group-item bg-transparent border-0" *ngIf="ParentFormGroup.value.InProgressDate">
+                        <div class="row p-0">
+                            <div class="col-md-2 text-center align-self-center icon">
+                                <zen-icon class="icon" [iconName]="'calendar'" [size]="30" aria-label="chat"></zen-icon>
+                            </div>
+                            <div class="col-md-10 text-truncate">
+                                <div class="row p-0">
+                                    <div class="col-md-12 text-truncate">
+                                        <label>Work In Progress Started On</label>
+                                    </div>
+                                    <div class="col-md-12 text-truncate">
+                                        <small class="fw-bold text-muted">{{ParentFormGroup.value.InProgressDate | date:'long'}}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <a class="list-group-item bg-transparent border-0" *ngIf="ParentFormGroup.value.PendingWith">
+                        <div class="row p-0">
+                            <div class="col-md-2 text-center align-self-center icon">
+                                <zen-icon class="icon" [iconName]="'activity'" [size]="35" aria-label="chat"></zen-icon>
+                            </div>
+                            <div class="col-md-10 text-truncate">
+                                <div class="row p-0">
+                                    <div class="col-md-12 text-truncate">
+                                        <label>Pending With</label>
+                                    </div>
+                                    <div class="col-md-12 text-truncate">
+                                        <small class="fw-bold text-muted">{{ParentFormGroup.value.PendingWith }}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <a class="list-group-item bg-transparent border-0" *ngIf="ParentFormGroup.value.Complexity">
+                        <div class="row p-0">
+                            <div class="col-md-2 text-center align-self-center icon">
+                                <zen-icon class="icon" [iconName]="'activity'" [size]="35" aria-label="chat"></zen-icon>
+                            </div>
+                            <div class="col-md-10 text-truncate">
+                                <div class="row p-0">
+                                    <div class="col-md-12 text-truncate">
+                                        <label>Complexity</label>
+                                    </div>
+                                    <div class="col-md-12 text-truncate">
+                                        <small class="fw-bold text-muted">{{ParentFormGroup.value.Complexity }}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <a class="list-group-item bg-transparent border-0" *ngIf="ParentFormGroup.value.EffortsInHours">
+                        <div class="row p-0">
+                            <div class="col-md-2 text-center align-self-center icon">
+                                <zen-icon class="icon" [iconName]="'activity'" [size]="35" aria-label="chat"></zen-icon>
+                            </div>
+                            <div class="col-md-10 text-truncate">
+                                <div class="row p-0">
+                                    <div class="col-md-12 text-truncate">
+                                        <label>Estimated Effort</label>
+                                    </div>
+                                    <div class="col-md-12 text-truncate">
+                                        <small class="fw-bold text-muted">{{ParentFormGroup.value.EffortsInHours }} Hours</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <a class="list-group-item bg-transparent border-0" *ngIf="ParentFormGroup.value.QualityCheckDate">
+                        <div class="row p-0">
+                            <div class="col-md-2 text-center align-self-center icon">
+                                <zen-icon class="icon" [iconName]="'calendar'" [size]="30" aria-label="chat"></zen-icon>
+                            </div>
+                            <div class="col-md-10 text-truncate">
+                                <div class="row p-0">
+                                    <div class="col-md-12 text-truncate">
+                                        <label>Quality Check Initiated On</label>
+                                    </div>
+                                    <div class="col-md-12 text-truncate">
+                                        <small class="fw-bold text-muted">{{ParentFormGroup.value.QualityCheckDate | date:'long'}}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <a class="list-group-item bg-transparent border-0" *ngIf="ParentFormGroup.value.CompletedDate">
+                        <div class="row p-0">
+                            <div class="col-md-2 text-center align-self-center icon">
+                                <zen-icon class="icon" [iconName]="'calendar'" [size]="30" aria-label="chat"></zen-icon>
+                            </div>
+                            <div class="col-md-10 text-truncate">
+                                <div class="row p-0">
+                                    <div class="col-md-12 text-truncate">
+                                        <label>Work Completed On</label>
+                                    </div>
+                                    <div class="col-md-12 text-truncate">
+                                        <small class="fw-bold text-muted">{{ParentFormGroup.value.CompletedDate | date:'long'}}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+    <fieldset class="row row-item" *ngIf="parentForm.value.Id">
+        <div class="col-md-12">
+            <div class="row" data-bs-toggle="collapse" href="#conversation" role="button" aria-expanded="false">
+                <div class="col-md-12 header">
+                    <h1>Conversation</h1>
+                </div>
+            </div>
+            <div class="row g-2" id="conversation">
+                <zen-chat [ItemDetails]="ParentFormGroup.value"></zen-chat>
+            </div>
+        </div>
+    </fieldset>
+    <fieldset class="row row-item push-to-bottom">
+        <div class="col-md-12">
+            <div class="row" data-bs-toggle="collapse" href="#Attachments" role="button" aria-expanded="true">
+                <div class="col-md-12 header">
+                    <h1>Attachments</h1>
+                </div>
+            </div>
+            <div class="row g-2" id="Attachments">
+                <zen-attachments></zen-attachments>
+            </div>
+        </div>
+    </fieldset>
+    <!-- <fieldset class="row row-item push-to-bottom" *ngIf="parentForm.value.Id">
+        <div class="col-md-12 mt-5 text-center align-self-center">
+            <button class="zen-btn-action" type="button" (click)="action()">ACTION CENTER
+            <div class="icon-1">
+                <zen-icon class="icon" [iconName]="'activity'" [size]="35" aria-label="chat"></zen-icon>
+            </div>
+            <div class="icon-2">
+                <zen-icon class="icon" [iconName]="'queue'" [size]="35" aria-label="chat"></zen-icon>
+            </div>
+            <div class="icon-3">
+                <zen-icon class="icon" [iconName]="'calendar'" [size]="30" aria-label="chat"></zen-icon>
+            </div>
+            <div class="icon-4">
+                <zen-icon class="icon" [iconName]="'legalpro'" [size]="30" aria-label="chat"></zen-icon>
+            </div>
+            <div class="icon-5">
+                <zen-icon class="icon" [iconName]="'completed'" role="button" [size]="30" aria-label="ADD"></zen-icon>
+            </div>
+            </button>
+        </div>
+    </fieldset>     -->
+</div>

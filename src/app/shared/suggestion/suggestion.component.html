@@ -1,0 +1,28 @@
+<div class="row row-cols-md-3 g-1" >
+    <label class="col h-100 my-1"  *ngFor="let Items of varGroup.allSMEs">
+        <input class="radio-input" type="radio" name="workstream" [value]=Items.UserName?.Title (change)="selectedValue(Items)">
+        <span class="radio-tile">
+            <span class="radio-icon">
+                <img class="align-self-center img-thumbnail" onerror="this.src='./assets/svg/default.svg';"
+                    src="/_layouts/15/userphoto.aspx?size=M&username={{Items.UserName?.EMail}}" width="50px" alt="">
+            </span>
+            <span class="radio-label">{{Items.UserName?.Title}}</span>
+            <div class="forecast">
+                <div class="my-1">
+                    <span>Open Requests</span>
+                    <span>{{getOpenRequests(Items.UserNameId)}}</span>
+                </div>
+                <div class="separator"></div>
+                <div class="my-1">
+                    <span>Estimated Efforts</span>
+                    <span>-</span>
+                </div>
+                <div class="separator"></div>
+                <div class="my-1">
+                    <span>Workstreams Supported</span>
+                    <span>-</span>
+                </div>
+            </div>
+        </span>
+    </label>
+</div>

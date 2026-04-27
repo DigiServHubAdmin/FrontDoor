@@ -1,0 +1,118 @@
+<ng-container #container></ng-container>
+<ng-template #defaultContent>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row">
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" routerLink="../Home" >
+                    <zen-icon [iconName]="'home'" role="button" [size]="30" aria-label="home"></zen-icon>
+                    <div class="zen-btn-text">Home</div>
+                </button>
+            </div>
+            <div class="col-md-1 text-center align-self-center"></div>
+            <div class="col-md-4 text-center align-self-center"></div>
+            <div class="col-md-3"></div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label for="searchText">Search</label>
+                    <input class="form-control" id="searchText" [(ngModel)]="varGroup.searchText" autocomplete="off">
+                </div>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" (click)="ngOnInit()">
+                    <zen-icon [iconName]="'refresh'" role="button" [size]="30" aria-label="refresh"></zen-icon>
+                    <div class="zen-btn-text">Refresh</div>
+                </button>
+            </div>
+        </div>
+    </zen-contentcard>
+    <zen-contentcard additionalCSS="bg-white">
+      <div class="row row-cols-md-3 g-1" >
+         <div class="col" *ngFor="let Items of varGroup.ConnectItems | filter:varGroup.searchText">
+             <div class="zen-card m-1">
+                 <div class="zen-card-body text-left">
+                     <div class="row text-muted w-100">
+                         <div class="col-md-4 text-center align-self-center">
+                             <img class="align-self-center img-thumbnail" onerror="this.src='./assets/svg/default.svg';"
+                                 src="/_layouts/15/userphoto.aspx?size=M&username={{Items.EMail}}" width="80px" alt="">
+                         </div>
+                         <div class="col-md-8 align-self-center g-2">
+                             <h6 class="zen-card-title">{{Items.Name}}</h6>
+                             <p class="text-left text-truncate mb-2">{{Items.EMail}}</p>
+                         </div>
+                     </div>
+                 </div>
+                 <div class="zen-card-body">
+                     <div class="row g-2">
+                        <div class="col-sm-4"></div>
+                        <div class="col-sm-4">
+                           <div class="form-group">
+                              <label for="dtrangeFrom">Date Range From</label>
+                              <input class="form-control" id="dtrangeFrom" [(ngModel)]="varGroup.dtRangeFrom" autocomplete="off" type="date">
+                          </div>
+                        </div>
+                        <div class="col-sm-4">
+                           <div class="form-group">
+                              <label for="dtrangeTo">Date Range To</label>
+                              <input class="form-control" id="dtrangeTo" [(ngModel)]="varGroup.dtRangeTo" autocomplete="off" type="date">
+                          </div>
+                        </div>
+                     </div>
+                     <div class="row my-2">
+                        <div class="col-sm-4">
+                           <div class="border rounded text-center p-2">
+                              <label>Total</label>
+                              <h3 class="font-weight-bolder">{{Items.Count }}</h3>
+                           </div>
+                        </div>
+                        <div class="col-sm-4">
+                           <div class="border rounded text-center p-2">
+                              <label>Total Hours</label>
+                              <h3 class="font-weight-bolder">{{Items.TotalHours }}</h3>
+                           </div>
+                        </div>
+                        <div class="col-sm-4">
+                           <div class="border rounded text-center p-2">
+                              <label>Utilization</label>
+                              <h3 class="font-weight-bolder" [ngClass]="{'text-danger' : Items.Utilization <= '0.50', 'text-warning' : Items.Utilization > '0.50' &&  Items.Utilization < '0.75','text-success' : Items.Utilization > '0.10' }">{{Items.Utilization | percent:'1.0'}}</h3>
+                           </div>
+                        </div>
+                     </div>
+                 </div>
+                 <div class="zen-card-body">
+                     <ul class="list-group">
+                        <li class="list-group-item p-1" *ngFor="let SubItems of Items.RequestType">
+                           <div class="row">
+                              <div class="col-sm-12">
+                                 <h6 class="card-title card-title text-muted pb-2"><strong>{{SubItems.RequestType}} </strong>
+                                 </h6>
+                              </div>
+                              <div class="col-sm-3 text-center font-weight-bolder">
+                                 <h4 class="text-secondary font-weight-bolder">{{SubItems.Count}}</h4>
+                                 <small class="font-weight-bold text-muted">Total Count</small>
+                              </div>
+                              <div class="col-sm-3 text-center font-weight-bolder">
+                                 <h4 class="text-secondary font-weight-bolder">{{SubItems.EffortsinHrs}}</h4>
+                                 <small class="font-weight-bold text-muted">Total (In Hrs)</small>
+                              </div>
+                              <div class="col-sm-3 text-center font-weight-bolder">
+                                 <h4 class="text-secondary font-weight-bolder"
+                                    [ngClass]="{'text-success' : SubItems.avg <= SubItems.Bmark, 'text-danger' : SubItems.avg > SubItems.Bmark }">
+                                    {{SubItems.avg | number : '1.2-2'}}</h4>
+                                 <small class="font-weight-bold text-muted">Avg (In Hrs)</small>
+                              </div>
+                              <div class="col-sm-3 text-center font-weight-bolder">
+                                 <h4 class="text-secondary font-weight-bolder">{{SubItems.Bmark | number : '1.2-2'}}</h4>
+                                 <small class="font-weight-bold text-muted">Benchmarking Avg (In Hrs)</small>
+                              </div>
+                           </div>
+                        </li>
+                     </ul>
+                     <div class="text-right"><strong><small class="text-muted">The above statistics have calculated for the
+                        period starting from {{varGroup.dtRangeFrom | date}} to {{varGroup.dtRangeTo | date}}</small></strong></div>
+                 </div>
+             </div>
+         </div>
+     </div>
+    </zen-contentcard>
+</ng-template>
+<ng-template #formContent></ng-template>

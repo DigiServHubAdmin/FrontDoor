@@ -1,0 +1,79 @@
+<ng-container #container></ng-container>
+<ng-template #defaultContent>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row">
+            <div class="col-md-1 text-center align-self-center">
+                <span class="zenIcon">
+                    <zen-icon  [iconName]="'home'" routerLink="../Home" role="button" [size]="30" aria-label="home"></zen-icon>
+                </span>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <span class="zenIcon">
+                    <zen-icon [iconName]="'add'" (click)="createRequest()" role="button" [size]="30" aria-label="add"></zen-icon>
+                </span>
+            </div>
+            <div class="col-md-9 text-center align-self-center">
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <span class="zenIcon">
+                    <zen-icon [iconName]="'refresh'" (click)="ngOnInit()" role="button" [size]="30" aria-label="refresh"></zen-icon>
+                </span>
+            </div>
+        </div>
+    </zen-contentcard>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="position-static border-0 p-2">
+            <div class="col mb-2" *ngFor="let Items of varGroup.DropdownItems">
+                <div class="card shadow-sm border bg-light m-1 p-2">
+                    <div class="row text-muted" role="button"(click)="loadRequestForm(Items);">
+                        <div class="form-group col-md-12 ">
+                            <h6 class="font-weight-bold ">{{Items.Title}}</h6>
+                        </div>
+                        <div class="form-group col-md-12 ">
+                            <span *ngFor="let tag of common.parse(Items.Collection)">
+                                <span class="badge text-bg-secondary text-center strong me-md-2">{{tag.value}}</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </zen-contentcard>
+</ng-template>
+<ng-template #formContent>
+    <zen-form (close)="onClose()" (submit)="onSubmit()" additionalCSS="bg-white" 
+    [title]="dropdownForm.value.Title" [id]="dropdownForm.value.Id" moduleName="Settings">
+        <fieldset class="row mx-auto g-3" [formGroup]="dropdownForm">
+            <zen-input class="col-md-4" controlKey="Title"></zen-input>
+            <div class="form-floating col-md-4">
+                <select class="form-select" id="DependencyField" aria-label="DependencyField" #DependencyField (change)="getDependencyFieldValue(DependencyField.value);">
+                  <option *ngFor=" let Items of varGroup.DependencyFieldList" value="{{Items}}">{{Items}}</option>
+                </select>
+                <label for="DependencyField">Dependency Field</label>
+            </div>
+            <div class="form-floating col-md-4">
+                <select class="form-select" id="DependencyFieldValue" aria-label="DependencyFieldValue" #DependencyFieldValue >
+                  <option *ngFor=" let Items of varGroup.DependencyFieldValueList" value="{{Items.value}}">{{Items.value}}</option>
+                </select>
+                <label for="DependencyFieldValue">Dependency Field Value</label>
+            </div>
+            <div class="form-floating col-md-4">
+                <input id="value" type="text" #Value class="form-control">
+                <label for="value">Value</label>
+            </div>
+            <div class="col-md-2 text-center align-self-center">
+                <button type="button" class="btn btn-secondary py-2" (click)='addTag()'>Add Tag</button>
+            </div>
+            <div class="col-md-12">
+                <div class="row">
+                    <span *ngFor="let Items of varGroup.Tags">
+                        <button type="button" class="btn btn-info pr-2 m-1 ml-0">
+                            {{Items.value}}<span *ngIf="Items.condition"> | {{Items.condition}}</span> <span
+                                class="badge text-bg-light" (click)='deleteTag(Items)'>&times;</span>
+                        </button>
+                    </span>
+                </div>
+            </div>
+        </fieldset>
+    </zen-form>
+</ng-template>

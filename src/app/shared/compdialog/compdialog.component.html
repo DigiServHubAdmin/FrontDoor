@@ -1,0 +1,24 @@
+<div class="modal fade" id="zenChatFormDialog" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    role="dialog" aria-labelledby="zenChatFormDialogLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content zen-card bg-white">
+            <div class="col-12 p-4">
+                <span class="zen-card-title">Select Workstream</span>
+                <zen-icon class="float-end" iconName="close" [size]=25 role="button" (click)="confirm('false')"></zen-icon>
+            </div>
+            <div class="modal-body zen-card-body">
+                <ng-container #dynamicContainer></ng-container>
+            </div>
+            <div class="col-12 p-4 text-end">
+                <button class="zen-btn zen-btn-danger" type="button" (click)="confirm('false')">
+                    <zen-icon class="zen-btn-icon" iconName="back" [size]=25></zen-icon>
+                    <div class="zen-btn-text">Close</div>
+                </button>
+                <button class="zen-btn zen-btn-primary" type="button" (click)="sendMessage()">
+                    <zen-icon class="zen-btn-icon" iconName="submit" [size]=25></zen-icon>
+                    <div class="zen-btn-text">Continue</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

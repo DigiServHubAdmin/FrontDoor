@@ -1,0 +1,79 @@
+<ng-container #container></ng-container>
+<ng-template #defaultContent>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row">
+            <div class="col-md-1 text-center align-self-center">
+                <span class="zenIcon">
+                    <zen-icon  [iconName]="'home'" routerLink="../Home" role="button" [size]="30" aria-label="home"></zen-icon>
+                </span>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <span class="zenIcon">
+                    <zen-icon [iconName]="'add'" role="button" [size]="30" aria-label="add"></zen-icon>
+                </span>
+            </div>
+            <div class="col-md-9 text-center align-self-center">
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <span class="zenIcon">
+                    <zen-icon [iconName]="'refresh'" (click)="ngOnInit()" role="button" [size]="30" aria-label="refresh"></zen-icon>
+                </span>
+            </div>
+        </div>
+    </zen-contentcard>
+    <zen-contentcard additionalCSS="bg-white">
+        <zen-tab [tabs]=tabs defaultActiveTab="Modules" [tabContentTemplates]=[modules,groups]>
+            <ng-template #modules>
+                <zen-table [columns]="tableColumns" [data]="varGroup.SPLists | filter: varGroup.searchText 
+                | user: 'UserName' | user: 'ReportingManager'" [pageSize]="10" (rowClick)="loadRequestForm($event)"></zen-table>
+            </ng-template>
+            <ng-template #groups>
+                <zen-table [columns]="tableColumns" [data]="varGroup.InactievProfiles | filter: varGroup.searchText 
+                | user: 'UserName' | user: 'ReportingManager'" [pageSize]="10" (rowClick)="loadRequestForm($event)"></zen-table>
+            </ng-template>
+        </zen-tab>
+    </zen-contentcard>
+</ng-template>
+<ng-template #formContent>
+    <zen-form (close)="onClose()" (submit)="onSubmit()" additionalCSS="bg-white" 
+    [title]="moduleForm.value.Title" [id]="moduleForm.value.Id" moduleName="Configuration">
+        <fieldset class="row mx-auto g-3" [formGroup]="moduleForm">
+            <zen-input class="col-md-7" controlKey="Title" controlKL="Module Title"></zen-input>
+            <div class="col-md-3" *ngIf="!this.moduleForm.value.Id">
+                <div class="text-right w-100">
+                    <button type="button" class="btn btn-secondary py-1 mt-0" (click)="createSPList(this.moduleForm.value.Title)">Create</button>
+                </div>
+            </div>
+            <zen-input class="col-md-6" controlKey="Id"></zen-input>
+            <zen-select class="col-md-3" controlKey="Hidden" [controlSource]="[{value: true},{value: false}]"></zen-select>
+            <zen-select class="col-md-3" controlKey="IsPrivate" [controlSource]="common.dd.Boolen"></zen-select>
+            <zen-textarea class="col-md-12" controlKey="Description"></zen-textarea>
+            <div class="col-md-12 text-end align-self-center">
+                <div class="text-right w-100">
+                    <button type="button" class="lexBtn btn-secondary py-1 mt-0" (click)="createListFields()">Create Fields</button>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset class="row mx-auto g-3" [formGroup]="moduleForm">
+            <div class="col-md-3 mb-2" *ngFor="let Item of varGroup.DBListFields">
+                <div class="card h-100 shadow-sm border">
+                    <div class="card-body font-weight-bold text-muted">
+                     <div class="form-row text-muted" role="button">
+                        <div class="form-group col-md-9">
+                            <h4 class="font-weight-bold text-left mb-0">{{Item.InternalName}}</h4>
+                        </div>
+                        <div class="form-group col-md-3 text-right">
+                           <a (click)="createListFields()" target="_blank" class="align-self-center">
+                              <span class="material-icons md-24 align-bottom text-danger">add_circle</span>
+                           </a>
+                        </div>
+                     </div>   
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset class="row mx-auto g-3" [formGroup]="moduleForm" *ngIf="this.moduleForm.value.Id">
+            <zen-table [columns]="tableColumns1" [data]="varGroup.SPListFields" [pageSize]="100"></zen-table>
+        </fieldset>
+    </zen-form>
+</ng-template>

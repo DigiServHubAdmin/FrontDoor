@@ -1,0 +1,352 @@
+<div id="MainPage" class="MainPage d-block" style="overflow-y: auto;">
+    <section class="intro">
+        <div class="container">
+            <div class="intro-text">
+                <h1>Connect</h1>
+                <p><strong>Welcome to our comprehensive platform, your one-stop destination for all your service delivery needs.</strong>
+                    <br/>Stay informed with the latest developments in the service delivery world, collaborate with professionals, and access a wealth of resources including our knowledge center and library of templates and clauses. Empower yourself with the tools and support necessary to navigate the service delivery landscape efficiently and effectively.
+                </p>
+                <button class="zen-btn zen-btn-long zen-btn-primary" type="button" (click)="createRequest()">
+                  <zen-icon [iconName]="'submit'" class="zen-btn-icon"  role="button" [size]="30" aria-label="ADD"></zen-icon>
+                  <div class="zen-btn-text">NEW REQUEST</div>
+              </button>
+            </div>
+            <img class="intro-image" src="assets/svg/AdminHome.svg" alt="ConnectHome">
+        </div>
+    </section>
+    <div class="container">
+      <div class="row row-cols-md-3">
+        <div class="col h-100" routerLink="/Connect/MyRequests">
+          <div class="zen-homecard-box">
+            <div class="zen-homecard">
+              <div class="zen-homecard-hover"></div>
+              <div class="zen-homecard-icon">
+                <zen-icon [iconName]="'requests'" [size]="30"></zen-icon>
+              </div>
+              <div class="zen-homecard-title">
+                <div>Service Delivery Support Center</div>
+              </div>
+              <div class="zen-homecard-description">
+                <p>
+                  Easily manage your requests in one convenient location, ensuring smooth tracking and efficient handling of all your service delivery matters.
+                </p>
+                <button class="zen-btn-primary" type="button" routerLink="/Connect/MyRequests">Go To My Requests</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col h-100" routerLink="/Connect/Bulletin">
+          <div class="zen-homecard-box">
+            <div class="zen-homecard">
+              <div class="zen-homecard-hover"></div>
+              <div class="zen-homecard-icon">
+                <zen-icon [iconName]="'opportunities'" [size]="30"></zen-icon>
+              </div>
+              <div class="zen-homecard-title">
+                <div>Communication Center</div>
+              </div>
+              <div class="zen-homecard-description">
+                <p>
+                  Stay updated on announcements, events, and organizational news pertinent to the service delivery department.
+                </p>
+                <button class="zen-btn-primary" type="button" routerLink="/Connect/Bulletin">Go To Bulletin</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col h-100" routerLink="/Connect/Forum">
+          <div class="zen-homecard-box">
+            <div class="zen-homecard">
+              <div class="zen-homecard-hover"></div>
+              <div class="zen-homecard-icon">
+                <zen-icon [iconName]="'commercialrisk'" [size]="30"></zen-icon> 
+              </div>
+              <div class="zen-homecard-title">
+                <div>Forum</div>
+              </div>
+              <div class="zen-homecard-description">
+                <p>
+                  Engage, share insights, and seek advice in our interactive forum, fostering a supportive service delivery community for learning and knowledge sharing.
+                </p>
+                <button class="zen-btn-primary" type="button" routerLink="/Connect/Forum">Go To Forum</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <zen-contentcard additionalCSS="mx-auto shadow">
+        <div class="row w-100 mx-auto">
+            <div class="col-md-12 mb-2">
+              <span class="float-start mx-1">
+                <zen-icon [iconName]="'chat-1'" [size]="25" aria-label="chat"></zen-icon>
+              </span>
+              <span class="zen-card-title"> Conversation Stream</span>
+              <span class="float-end"><small class="text-muted ">Conversation Stream is only for Active Requests</small>
+              </span>
+            </div>
+            <div class="col-md-6">
+              <div style="height: 330px !important; overflow-y: auto">
+                <div class="list-group text-left">
+                  <a class="list-group-item list-group-item-action" *ngFor="let Items of varGroup.ConnectItemsActive"
+                    (click)="mapMessages(Items)" role="button">
+                    <div class="row p-0">
+                      <div class="col-md-1 text-center align-self-center">
+                        <zen-icon [iconName]="'chat'" [size]="25" aria-label="chat"></zen-icon>
+                      </div>
+                      <div class="col-md-8 text-truncate">
+                        <div class="row p-0">
+                          <div class="col-md-12 text-truncate">
+                            <h6 class="mb-1">{{Items.Title}}</h6>
+                          </div>
+                          <div class="col-md-12 text-truncate">
+                            <small>Created on {{Items.Created | date }} | </small>
+                            <small>Last Modified By {{Items.Editor.Title }}</small>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-3 text-center">
+                        <small class="badge bg-primary">{{Items.Status}}</small><br />
+                        <small class="font-weight-bold text-center text-truncate">{{Items.Modified | dateAgo}}</small><br />
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div style="height: 330px !important; overflow-y: auto">
+                <div class="row mx-auto" *ngIf="ItemDetails.length===0">
+                  <div class="form-group col-md-12 text-center bts">
+                    <img src="./assets/svg/chat-2.svg" class="w-50" alt="...">
+                    <!-- <p class="font-weight-bold">Select the request to view recent conversation</p> -->
+                  </div>
+                </div>
+                <div class="row mx-auto">
+                  <zen-chat [ItemDetails]="ItemDetails"></zen-chat>
+                </div>
+              </div>
+            </div>
+        </div>
+      </zen-contentcard>
+    </div>
+    <div class="container">
+      <zen-contentcard additionalCSS="mx-auto shadow">
+        <div class="row w-100 mx-auto">
+          <div class="col-md-12">
+            <span class="float-start mx-1">
+              <zen-icon [iconName]="'feedback'" [size]="25" aria-label="chat"></zen-icon>
+            </span>
+            <span class="zen-card-title"> Feedback & Survey</span>
+          </div>
+          <div class="col-md-4 bts">
+            <img src="./assets/svg/chat-2.svg" class="w-50" alt="...">
+          </div>
+          <div class="col-md-8">
+            <div style="height: 330px !important; overflow-y: auto">
+              <div class="list-group text-left">
+                <a class="list-group-item list-group-item-action" *ngFor="let Items of varGroup.FeedbackRequired"
+                data-bs-toggle="modal" data-bs-target="#feedbackFormDialog" (click)="viewFeedbackForm(Items)" role="button">
+                  <div class="row p-0">
+                    <div class="col-md-1 text-center align-self-center">
+                      <zen-icon [iconName]="'feedback'" [size]="25" aria-label="chat"></zen-icon>
+                    </div>
+                    <div class="col-md-9 text-truncate">
+                      <div class="row p-0">
+                        <div class="col-md-12 text-truncate">
+                          <h6 class="mb-1">{{Items.Title}}</h6>
+                        </div>
+                        <div class="col-md-12 text-truncate">
+                          <small>Created on {{Items.Created | date }} | </small>
+                          <small>Assignee: {{Items.Assignee.Title }}</small>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-2 text-center">
+                      <small class="badge bg-primary">{{Items.Status}}</small><br />
+                      <small class="font-weight-bold text-center text-truncate">{{Items.Modified | dateAgo}}</small><br/>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </zen-contentcard>
+    </div>
+</div>
+
+<div class="modal fade" id="feedbackFormDialog" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    role="dialog" aria-labelledby="feedbackFormDialogLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content zen-card bg-white" [formGroup]="FeedbackForm">
+            <div class="col-12 p-4">
+                <span class="zen-card-title">Feedback for {{FeedbackForm.value.Title}}</span>
+                <zen-icon class="float-end" iconName="close" [size]=25 role="button" data-bs-dismiss="modal"></zen-icon>
+            </div>
+            <div class="modal-body zen-card-body">
+              <div class="row zen-section g-2">
+                <div class="card-body">
+                  <div class="col-md-12 py-1">
+                    <p>Please rate your experience with the Service Delivery Professional on this request. The Survey responses are
+                      based
+                      on a 5 stars scale, where 5 is very high satisfaction, 3 is neutral and 1 is very low satisfaction.
+                    </p>
+                    <div class="text-right small w-100">Estimated time to complete: Max 2 minutes.</div>
+                  </div>
+                  <div class="col-md-12">
+                    <hr class="border-secondary ml-3 mr-3 mb-2" />
+                  </div>
+                  <div class="col-md-12">
+                    <h6>1. Timeliness</h6>
+                    <span class="text-muted">How prompt is the service delivery departmet in providng you what you asked for or need?</span>
+                    <div class="container my-2">
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="T5Stars" [name]="'Timeliness'" value="5" formControlName="Timeliness" />
+                        <label for="T5Stars">1 (Very Poor)</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="T4Stars" [name]="'Timeliness'" value="4" formControlName="Timeliness" />
+                        <label for="T4Stars">2 (Poor)</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="T3Stars" [name]="'Timeliness'" value="3" formControlName="Timeliness" />
+                        <label for="T3Stars">3 (Average)</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="T2Stars" [name]="'Timeliness'" value="2" formControlName="Timeliness" />
+                        <label for="T2Stars">4 (Good)</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="T1Star" [name]="'Timeliness'" value="1" formControlName="Timeliness" />
+                        <label for="T1Star">5 (Excellent)</label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+                    <h6>2. Quality</h6>
+                    <span class="text-muted">Does the service delivery team provide advice/documentation in a way that is clear, concise, intelligible?</span>
+                    <div class="container my-2">
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="Q5Stars" [name]="'Quality'" value="5" formControlName="Quality" />
+                        <label for="Q5Stars">1 (Very Poor)</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="Q4Stars" [name]="'Quality'" value="4" formControlName="Quality" />
+                        <label for="Q4Stars">2 (Poor)</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="Q3Stars" [name]="'Quality'" value="3" formControlName="Quality" />
+                        <label for="Q3Stars">3 (Average)</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="Q2Stars" [name]="'Quality'" value="2" formControlName="Quality" />
+                        <label for="Q2Stars">4 (Good)</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="Q1Star" [name]="'Quality'" value="1" formControlName="Quality" />
+                        <label for="Q1Star">5 (Excellent)</label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+                    <h6>3. Knowledge</h6>
+                    <span class="text-muted">Does the service delivery team demostrate, on a consistent basis, the level of service delivery
+                      knowhow
+                      that you want your counsel to have?</span>
+                      <div class="container my-2">
+                        <div class="form-check form-check-inline">
+                          <input class="form-check-input" type="radio" id="K5Stars" [name]="'Knowledge'" value="5" formControlName="Knowledge" />
+                          <label for="K5Stars">1 (Very Poor)</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                          <input class="form-check-input" type="radio" id="K4Stars" [name]="'Knowledge'" value="4" formControlName="Knowledge" />
+                          <label for="K4Stars">2 (Poor)</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                          <input class="form-check-input" type="radio" id="K3Stars" [name]="'Knowledge'" value="3" formControlName="Knowledge" />
+                          <label for="K3Stars">3 (Average)</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                          <input class="form-check-input" type="radio" id="K2Stars" [name]="'Knowledge'" value="2" formControlName="Knowledge" />
+                          <label for="K2Stars">4 (Good)</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                          <input class="form-check-input" type="radio" id="K1Star" [name]="'Knowledge'" value="1" formControlName="Knowledge" />
+                          <label for="K1Star">5 (Excellent)</label>
+                        </div>
+                      </div>
+                  </div>
+                  <div class="col-md-12">
+                    <h6>4. Collaboration</h6>
+                    <span class="text-muted">Does the service delivery team inspire trust, approachability, and candor?</span>
+                    <div class="container my-2">
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="C5Stars" [name]="'Collaboration'" value="5" formControlName="Collaboration" />
+                        <label for="C5Stars">1 (Very Poor)</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="C4Stars" [name]="'Collaboration'" value="4" formControlName="Collaboration" />
+                        <label for="C4Stars">2 (Poor)</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="C3Stars" [name]="'Collaboration'" value="3" formControlName="Collaboration" />
+                        <label for="C3Stars">3 (Average)</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="C2Stars" [name]="'Collaboration'" value="2" formControlName="Collaboration" />
+                        <label for="C2Stars">4 (Good)</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="C1Star" [name]="'Collaboration'" value="1" formControlName="Collaboration" />
+                        <label for="C1Star">5 (Excellent)</label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+                    <h6>5. Overall Satisfaction</h6>
+                    <span class="text-muted">What is your overall satisfaction level with the Factor Team</span>
+                    <div class="container my-2">
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="OS5Stars" [name]="'OverallSatisfaction'" value="5" formControlName="OverallSatisfaction" />
+                        <label for="OS5Stars">1 (Very Poor)</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="OS4Stars" [name]="'OverallSatisfaction'" value="4" formControlName="OverallSatisfaction" />
+                        <label for="OS4Stars">2 (Poor)</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="OS3Stars" [name]="'OverallSatisfaction'" value="3" formControlName="OverallSatisfaction" />
+                        <label for="OS3Stars">3 (Average)</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="OS2Stars" [name]="'OverallSatisfaction'" value="2" formControlName="OverallSatisfaction" />
+                        <label for="OS2Stars">4 (Good)</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="OS1Star" [name]="'OverallSatisfaction'" value="1" formControlName="OverallSatisfaction" />
+                        <label for="OS1Star">5 (Excellent)</label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+                    <label for="comments">Comments</label>
+                    <textarea rows="6" id="comments" formControlName="Comments" class="form-control rounded bg-white border"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 p-4 text-end">
+                <button class="zen-btn zen-btn-danger" type="button" data-bs-dismiss="modal">
+                    <zen-icon class="zen-btn-icon" iconName="back" [size]=25></zen-icon>
+                    <div class="zen-btn-text">Close</div>
+                </button>
+                <button class="zen-btn zen-btn-primary" type="button" (click)="submitFeedback();">
+                    <zen-icon class="zen-btn-icon" iconName="submit" [size]=25></zen-icon>
+                    <div class="zen-btn-text">Send</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

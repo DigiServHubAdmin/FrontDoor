@@ -1,0 +1,91 @@
+<fieldset class="row" *ngIf="common.statusArray.indexOf(ParentFormGroup.value.Status)>=2">
+  <div class="col-md-12">
+      <div class="row" data-bs-toggle="collapse" href="#associatedTasks" role="button" aria-expanded="false">
+          <div class="col-md-12 header">
+              <h1>Associated Tasks</h1>
+          </div>
+      </div>
+      <div class="row zen-section g-2 collapse" id="associatedTasks" [ngClass]="{'collapse':common.statusArray.indexOf(ParentFormGroup.value.Status)<=3}">
+        <!-- <div class="col-md-12 my-3 text-end">
+          <button class="zen-btn zen-btn-primary" type="button" (click)="addTask()">
+              <zen-icon [iconName]="'plus'" class="zen-btn-icon"  role="button" [size]="30" aria-label="ADD"></zen-icon>
+              <div class="zen-btn-text"> Add Task</div>
+          </button>
+      </div> -->
+      <div class="col-md-12">
+          <div class="row">
+            <div class="col-md-4">
+                <div class="one" (click)="addTask()" role="button">
+                    <div class="px-3 pb-4">
+                        <div><img src="" width="15"  class="pic1" alt=""/><img src="" width="22" class="pic2" alt=""/></div>
+                    <div><img src="" width="65" alt=""/></div>
+                    <div><img src="" width="16" class="pic3" alt=""/><img src="" width="16" class="pic4" alt=""/></div>
+                    <div><h4 class="project">Add new Task +	</h4></div>
+                    <div><p class="quote">Do you have custom Tasks? Click here to add a new custom task to the request.</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" *ngFor="let Items of varGroup.associatedTasks | orderBy: 'Id'" role="button">
+                <div class="">
+                    <div class="two" (click)="viewTaskDetails(Items);" >
+                        <div class="d-flex justify-content-end px-3 pt-1"><i class="mdi mdi-star-outline pr-1 star"></i><i class="mdi mdi-dots-horizontal dot"></i></div>
+                        <div class="px-3"><div class="round"><img src="" width="23" alt=""/></div></div>
+                        <div class="px-3 pt-3">
+                            <h3 class="name">{{Items.Title}}</h3>
+                            <p class="quote2 text-wrap">{{Items.Description}}</p>
+                        </div>
+                        <div class="d-flex justify-content-start px-3 align-items-center">
+                            <!-- <i class="mdi mdi-view-comfy task"></i> -->
+                            <zen-icon [iconName]="'person'" class="zen-btn-icon task" [size]="20" aria-label="person"></zen-icon>
+                            <span class="quote2 pl-2"> Assigned To: {{Items.AssignedTo?.Title}}</span>
+                        </div>
+                        <div class="d-flex justify-content-start px-3 align-items-center">
+                          <!-- <i class="mdi mdi-view-comfy task"></i> -->
+                          <zen-icon [iconName]="'person'" class="zen-btn-icon task" [size]="20" aria-label="person"></zen-icon>
+                          <span class="quote2 pl-2"> Status: {{Items.Status}}</span>
+                      </div>
+                        <div class="d-flex justify-content-between  px-3 align-items-center pb-3">
+                          <div class="d-flex justify-content-start align-items-center">
+                                <!-- <i class="mdi mdi-calendar-clock date"></i> -->
+                                <zen-icon [iconName]="'calendar'" class="zen-btn-icon task" [size]="20" aria-label="calendar"></zen-icon>
+                              <span class="quote2 pl-2">Due Date: {{Items.DueDate | date}}</span>
+                          </div>
+                        
+                        <div class="d-flex justify-content-end">
+                          <img src="https://digiservhub.sharepoint.com/sites/FrontDoor/_layouts/15/userphoto.aspx?size=S&username={{Items.AssignedTo?.EMail}}" width="30" class="img1" alt={{Items.AssignedTo?.Title}}>
+                          <img src="https://digiservhub.sharepoint.com/sites/FrontDoor/_layouts/15/userphoto.aspx?size=S&username={{Items.AssignedBy?.EMail}}" width="30" class="img2" alt={{Items.AssignedBy?.Title}}>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          </div>
+          <!-- <div class="row row-cols-1 row-cols-md-3 g-1">
+            <div class="col" *ngFor="let Items of varGroup.associatedTasks | orderBy: 'Id'" role="button">
+              <div class="card mb-1 h-100" (click)="viewTaskDetails(Items);">
+                <div class="row g-0">
+                  <div class="col-md-3 text-center align-self-center">
+                    <div class="w-100 align-div">
+                      <div class="rounded-circle dot"
+                        [ngClass]="{'bg-info':Items.Status=='Not Started','bg-warning':Items.Status=='In Progress','bg-success':Items.Status=='Completed','bg-danger':Items.Status=='Deferred','bg-dark':Items.Status=='Waiting on someone else'}">
+                      </div>
+                    </div>
+                    <div class="small font-weight-bold pt-1"
+                      [ngClass]="{'text-info':Items.Status=='Not Started','text-warning':Items.Status=='In Progress','text-success':Items.Status=='Completed','text-danger':Items.Status=='Deferred','text-dark':Items.Status=='Waiting on someone else'}">
+                      {{Items.Status}}</div>
+                  </div>
+                  <div class="col-md-9">
+                    <div class="card-body p-2">
+                      <p class="card-text">{{Items.Title}}</p>
+                      <p class="card-text"><small class="text-body-secondary">Assigned To {{Items.AssignedTo.Title}} on
+                          {{Items.AssignedDate | date}}</small></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div> -->
+      </div>
+      </div>
+  </div>
+</fieldset> 

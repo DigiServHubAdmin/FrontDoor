@@ -1,0 +1,122 @@
+<ng-container #container></ng-container>
+<ng-template #defaultContentQueue>
+    <zen-contentcard additionalCSS="bg-white">
+      <div class="row">
+        <div class="col-12 p-4 my-3">
+          <span class="modulename float-end">Chart</span>
+        </div>
+        <div class="col-sm-6">
+          <canvas id="AvgAgingByStatus" width="200"></canvas>
+        </div>
+        <div class="col-sm-6">
+          <canvas id="OpenRequestsByQueue" width="200"></canvas>
+        </div>
+      </div>
+    </zen-contentcard>
+    <zen-contentcard additionalCSS="bg-white">
+      
+      <div class="row g-2">
+        <div class="col-12 p-4 my-3">
+          <span class="modulename float-end">Summary By Queues (Open Requests)</span>
+        </div>
+        <div class="col-12">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th scope="col">Queue</th>
+                <th scope="col" class="text-center" *ngFor="let SubStatus of varGroup.SubStatus">{{SubStatus}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let QueuesItems of varGroup.Queues" (click)="getQueueDetails(QueuesItems)" role="button">
+                <td scope="row">{{ QueuesItems }}</td>
+                <td scope="row" class="text-center" *ngFor="let SSItem of varGroup.SubStatus">{{getCount(QueuesItems,SSItem)}}</td>
+              </tr>
+              <tr role="button" class="text-primary font-weight-bolder">
+                <td scope="row">Total</td>
+                <td scope="row" class="text-center" *ngFor="let SSItem of varGroup.SubStatus">{{getCount('',SSItem)}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </zen-contentcard>
+</ng-template>
+<ng-template #formContent>
+
+  <zen-contentcard additionalCSS="bg-white">
+    <div class="row g-2">
+      <div class="col-12 p-4 my-3">
+        <span class="modulename float-end">{{varGroup.QueueName}}</span>
+      </div>
+      <div class="col-12">
+        <div class="row">
+          <div class="col-md-6 text-center"></div>
+          <div class="col-md-3">
+            <div class="form-group">
+              <label for="Status" class="text-muted">Status</label>
+              <select class="form-select form-select-sm" id="Status" [(ngModel)]="varGroup.Status">
+                <option value="">All</option>
+                <option *ngFor="let Items of varGroup.SubStatus " value="{{ Items }}">{{ Items }}</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="form-group">
+              <label for="searchText" class="text-muted">Search</label>
+              <input type="text" class="form-control form-control-sm" id="searchText" [(ngModel)]="varGroup.Text" placeholder="Search">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th scope="col">Request Title</th>
+              <th scope="col">Due Date</th>
+              <th scope="col">Region</th>
+              <th scope="col">Status</th>
+              <th scope="col">SubStatus</th>
+              <th scope="col">Requestor</th>
+              <th scope="col">Assigned By</th>
+              <th scope="col">Assigned On</th>
+              <th scope="col">Aging</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let Items of varGroup.Grid | filterCol:'SubStatus': varGroup.Status | filter: varGroup.Text"
+              (click)="viewRequestDetails(Items)" role="button" scope="row">
+              <td scope="row"><span class="d-inline-block text-truncate" style="max-width: 280px;">{{ Items.Title }}</span>
+              </td>
+              <td>{{ Items.DueDate | date }}</td>
+              <td>{{ Items.Region }}</td>
+              <td>{{ Items.Status }}</td>
+              <td>{{ Items.SubStatus }}</td>
+              <td>{{ Items.Requestor.Title }}</td>
+              <td><span *ngIf="Items.AssignedBy">{{ Items.AssignedBy.Title }}</span></td>
+              <td>{{ Items.AssignedDate | date }}</td>
+              <td>
+                <span *ngIf="!Items.AssignedDate">
+                  {{ Items.SubmittedDate | Aging }}
+                </span>
+                <span *ngIf="Items.AssignedDate">
+                  {{ Items.AssignedDate | Aging }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col-12 p-4 text-end">
+        <button class="zen-btn zen-btn-danger" type="button" (click)="loadDefaultContent()">
+            <zen-icon class="zen-btn-icon" iconName="back" [size]=25></zen-icon>
+            <div class="zen-btn-text">Close</div>
+        </button>
+    </div>
+    </div>
+  </zen-contentcard>
+</ng-template>
+
+
+<!-- <ng-template #requestform></ng-template> -->

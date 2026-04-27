@@ -1,0 +1,81 @@
+<zen-form (close)="onClose()" (submit)="onSubmit()" additionalCSS="formAlign" [title]="requestForm.value.Title"
+    [id]="requestForm.value.Id" moduleName="Request Form" [formGroup]="requestForm" [submitBtn]="showSubmitBtn">
+    <fieldset class="row mx-auto"><zen-timelines></zen-timelines></fieldset>
+    <div class="row mx-auto">
+        <div class="col-md-9">
+            <fieldset class="row mx-auto" [disabled]="requestForm.value.Id">
+                <div class="col-md-12">
+                    <div class="row" data-bs-toggle="collapse" href="#requestorDetails" role="button"
+                        aria-expanded="false">
+                        <div class="col-md-12 header">
+                            <h1>Requestor Details</h1>
+                        </div>
+                    </div>
+                    <div class="row zen-section g-2" id="requestorDetails">
+                        <div class="form-floating col-md-4">
+                            <span class="form-control">{{requestForm.value.Requestor }}</span>
+                            <label for="Requestor">Requestor</label>
+                        </div>
+                        <zen-user class="col-md-4" controlKey="OnBehalf" controlKL="OnBehalf"></zen-user>
+                        <div class="form-floating col-md-4">
+                            <span class="form-control">{{requestForm.value.Category }}</span>
+                            <label for="Category">Category</label>
+                        </div>
+                        <zen-input class="col-md-6" controlKey="Title" controlKL="Request Title"></zen-input>
+                        <zen-input class="col-md-3" controlKey="DueDate" controlKL="Due Date" controlType="date"></zen-input>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="row mx-auto" [formGroup]="requestForm" id="actionContainer">
+                <ng-container #additionalInfo></ng-container>
+            </fieldset>
+            <fieldset class="row mx-auto" *ngIf="requestForm.value.Id">
+                <div class="col-md-12 mt-5 text-end align-self-center">
+                    <button class="zen-btn-action" type="button" (click)="action()">ACTION CENTER
+                    <div class="icon-1">
+                        <zen-icon class="icon" [iconName]="'activity'" [size]="35" aria-label="chat"></zen-icon>
+                    </div>
+                    <div class="icon-2">
+                        <zen-icon class="icon" [iconName]="'queue'" [size]="35" aria-label="chat"></zen-icon>
+                    </div>
+                    <div class="icon-3">
+                        <zen-icon class="icon" [iconName]="'calendar'" [size]="30" aria-label="chat"></zen-icon>
+                    </div>
+                    <div class="icon-4">
+                        <zen-icon class="icon" [iconName]="'legalpro'" [size]="30" aria-label="chat"></zen-icon>
+                    </div>
+                    <div class="icon-5">
+                        <zen-icon class="icon" [iconName]="'completed'" role="button" [size]="30" aria-label="ADD"></zen-icon>
+                    </div>
+                    </button>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-md-3">
+            <app-progress></app-progress>
+        </div>
+    </div>
+
+
+    <!-- <fieldset class="row mx-auto alignChat">
+        <div class="col-md-5 align-self-center">
+            <button class="zen-btn zen-btn-primary me-md-2" type="button"
+                (click)="viewChatDetails(this.requestForm.value)" *ngIf="requestForm.value.Id">
+                <zen-icon [iconName]="'chat'" class="zen-btn-icon" role="button" [size]="30"
+                    aria-label="Home"></zen-icon>
+                <div class="zen-btn-text">Chat</div>
+            </button>
+            <button class="zen-btn zen-btn-long zen-btn-primary" type="button" (click)="viewAttachmentDetails()">
+                <zen-icon [iconName]="'attachment'" class="zen-btn-icon" role="button" [size]="30"
+                    aria-label="Home"></zen-icon>
+                <div class="zen-btn-text">Attachment</div>
+            </button>
+            <button class="zen-btn zen-btn-long zen-btn-primary" type="button" (click)="cancelRequest()"
+                *ngIf="requestForm.value.Id">
+                <zen-icon [iconName]="'cancel'" class="zen-btn-icon" role="button" [size]="30"
+                    aria-label="Home"></zen-icon>
+                <div class="zen-btn-text">Cancel Request</div>
+            </button>
+        </div>
+    </fieldset> -->
+</zen-form>

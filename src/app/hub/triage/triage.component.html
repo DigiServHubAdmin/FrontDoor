@@ -1,0 +1,63 @@
+<ng-container #requestsDefaultContent></ng-container>
+<ng-template #requestsFormContent>
+    <zen-summarycard [SummaryItems]="varGroup.summaryItems" additionalCSS="mt-0"></zen-summarycard>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row">
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" routerLink="../Home" >
+                    <zen-icon [iconName]="'home'" class="zen-btn-icon"  role="button" [size]="30" aria-label="Home"></zen-icon>
+                    <div class="zen-btn-text">Home</div>
+                </button>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" (click)="createRequest()">
+                    <zen-icon [iconName]="'submit'" class="zen-btn-icon"  role="button" [size]="30" aria-label="ADD"></zen-icon>
+                    <div class="zen-btn-text">ADD</div>
+                </button>
+            </div>
+            <div class="col-md-1"></div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="BusinessUnit" class="small text-muted">Business Unit</label>
+                    <select class="form-select form-select-sm" id="BusinessUnit" [(ngModel)]="varGroup.BusinessUnit">
+                        <option value="">All</option>
+                        <option *ngFor=" let Items of common.dd.BusinessUnit" value="{{Items.value}}">{{Items.value}}
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="Category" class="small text-muted">Category</label>
+                    <select class="form-select form-select-sm" id="Category" [(ngModel)]="varGroup.Category">
+                        <option value="">All</option>
+                        <option *ngFor=" let Items of common.dd.Category" value="{{Items.value}}">{{Items.value}}
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label for="searchText" class="small text-muted">Search</label>
+                    <input class="form-control form-control-sm" id="searchText" [(ngModel)]="varGroup.searchText" autocomplete="off">
+                </div>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" (click)="ngOnInit()">
+                    <zen-icon [iconName]="'refresh'" class="zen-btn-icon"  role="button" [size]="30" aria-label="Refresh"></zen-icon>
+                    <div class="zen-btn-text">Refresh</div>
+                </button>
+            </div>
+        </div>
+    </zen-contentcard>
+    <zen-contentcard additionalCSS="bg-white">
+        <zen-tab [tabs]=tabs defaultActiveTab="Unassigned Requests" [tabContentTemplates]=[activeRequests,completedRequests]>
+            <ng-template #activeRequests>
+                <zen-table [columns]="tableColumns" [data]="varGroup.activeMyRequests | filterCol:'Title': varGroup.Category | filterCol:'BusinessUnit': varGroup.BusinessUnit | filter: varGroup.searchText | formatDate:'SubmittedDate' | user: 'Requestor' | user: 'SourcingManager'" [pageSize]="10" (rowClick)="loadRequestForm($event)"></zen-table>
+            </ng-template>
+            <ng-template #completedRequests>
+                <zen-table [columns]="tableColumns" [data]="varGroup.completedMyRequests | filterCol:'Title': varGroup.Category | filterCol:'BusinessUnit': varGroup.BusinessUnit | filter : varGroup.searchText | formatDate:'SubmittedDate' | user: 'Requestor' | user: 'SourcingManager'" [pageSize]="10" (rowClick)="loadRequestForm($event)"></zen-table>
+            </ng-template>
+        </zen-tab>
+    </zen-contentcard>
+</ng-template>

@@ -1,0 +1,98 @@
+<div class="chatbot-container">
+    <div class="chatbot-icon" (click)="toggleWindow()">
+      <zen-icon [iconName]="'chat'" [size]="25" aria-label="chat"></zen-icon>
+    </div>
+    <div class="chatbot-window" [ngClass]="{'expanded': isExpanded}">
+    
+        <div class="chat-container" >
+    
+            <div class="list-group text-left" *ngIf="varGroup.searchText || varGroup.AgreementType">
+                <a class="list-group-item list-group-item-action" *ngFor="let Items of varGroup.allRequests | filter: varGroup.searchText
+                | filterCol: 'AgreementType': varGroup.AgreementType | filterCol: 'SectionName': varGroup.fitlerSection | filterCol: 'Title': varGroup.filterClause"
+                   role="button" data-bs-toggle="modal" data-bs-target="#clauseLibrary" (click)="viewClauseDetails(Items)">
+                  <div class="row">
+                    <div class="col-md-12 text-truncate">
+                        <h6 class="mb-1">{{Items.Title}}</h6>
+                    </div>
+                    <div class="col-md-12 text-truncate">
+                        <small>Language: {{Items.Language}} | </small>
+                        <small>Approved By: {{Items.Editor.Title }}</small>
+                    </div>
+                  </div>
+                </a>
+            </div>
+  
+        </div>
+      <div class="input-container row g-2">
+        <div class="col-md-12">
+            <input class="form-control form-control-sm" type="text" placeholder="Search" [(ngModel)]="varGroup.searchText">
+        </div>
+        <div class="col-md-12">
+            <select class="form-select form-select-sm" id="AgreementType" [(ngModel)]="varGroup.AgreementType">
+                <option value="">All</option>
+                <option *ngFor=" let Items of varGroup.allRequests | unique : 'AgreementType'" [value]="Items.AgreementType">{{Items.AgreementType}}
+                </option>
+            </select>
+        </div>
+        <div class="col-md-12">
+            <select class="form-select form-select-sm" id="fitlerSection" [(ngModel)]="varGroup.fitlerSection">
+                <option value="">All</option>
+                <option *ngFor=" let Items of varGroup.allRequests | filterCol : 'AgreementType': varGroup.AgreementType | unique : 'SectionName'" [value]="Items.SectionName">{{Items.SectionName}}
+                </option>
+            </select>
+        </div>
+        <div class="col-md-12">
+            <select class="form-select form-select-sm" id="filterClause" [(ngModel)]="varGroup.filterClause">
+                <option value="">All</option>
+                <option *ngFor=" let Items of varGroup.allRequests | filterCol : 'AgreementType': varGroup.AgreementType | filterCol : 'SectionName': varGroup.fitlerSection | unique : 'Title'" [value]="Items.Title">{{Items.Title}}
+                </option>
+            </select>
+        </div>
+      </div>
+    </div>
+</div>
+
+<div class="modal fade" id="clauseLibrary" data-bs-backdrop="static" tabindex="-1"
+    role="dialog" aria-labelledby="clauseLibraryLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content zen-card bg-white">
+            <div class="col-12 p-4">
+                <span class="zen-card-title">{{varGroup.selectedClause?.Title}}</span>
+                <zen-icon class="float-end" iconName="close" [size]=25 role="button" data-bs-dismiss="modal"></zen-icon>
+            </div>
+            <div class="modal-body zen-card-body">
+                <div class="row g-2">
+                    <div class="col-md-6 float-start h6">Applicable Agreement: {{varGroup.selectedClause?.AgreementType}}</div>
+                    <div class="col-md-6 float-end h6 text-right">Applicable Section: {{varGroup.selectedClause?.SectionName}}</div>
+                    <div class="col-md-12">
+                        <label>Description</label>
+                        <span class="form-control form-control-sm">{{varGroup.selectedClause?.Description}}</span>
+                    </div>
+                    <div class="col-md-12">
+                        <label>Standard Clause</label>
+                        <span class="form-control form-control-sm">{{varGroup.selectedClause?.Standard}}</span>
+                    </div>
+                    <div class="col-md-12">
+                        <label>Reviewer Guidelines</label>
+                        <span class="form-control form-control-sm">{{varGroup.selectedClause?.ReviewerGuidelines}}</span>
+                    </div>
+                    <div class="col-md-12">
+                        <label>Fallback Position</label>
+                        <span class="form-control form-control-sm">{{varGroup.selectedClause?.FallbackPosition}}</span>
+                    </div>
+                    <div class="col-md-12">
+                        <label>Comments</label>
+                        <span class="form-control form-control-sm">{{varGroup.selectedClause?.Comments}}</span>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-12 p-4 text-end">
+                <button class="zen-btn zen-btn-danger" type="button" data-bs-dismiss="modal">
+                    <zen-icon class="zen-btn-icon" iconName="back" [size]=25></zen-icon>
+                    <div class="zen-btn-text">Close</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

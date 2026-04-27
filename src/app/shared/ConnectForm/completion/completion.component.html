@@ -1,0 +1,17 @@
+<fieldset class="row" [disabled]="common.statusArray.indexOf(ParentFormGroup.value.Status)<=2" *ngIf="common.statusArray.indexOf(ParentFormGroup.value.Status)>=3">
+    <div class="col-md-12">
+        <div class="row" data-bs-toggle="collapse" href="#completionStatus" role="button" aria-expanded="false">
+            <div class="col-md-12 header">
+                <h1>Completion Details</h1>
+            </div>
+        </div>
+        <div class="row zen-section g-2" id="completionStatus" [ngClass]="{'collapse':common.statusArray.indexOf(ParentFormGroup.value.Status)<=2}">
+            <!-- <zen-select class="col-md-3" controlKey="SubStatus" controlKL="Assigned Status" [controlSource]="common.dd.AssignedStatus" *ngIf="ParentFormGroup.value.Status === 'Assigned'"></zen-select>
+            <zen-select class="col-md-3" controlKey="SubStatus" controlKL="In Progress Status" [controlSource]="common.dd.InProgressStatus" *ngIf="ParentFormGroup.value.Status === 'In Progress'"></zen-select>
+            <zen-select class="col-md-3" controlKey="PendingWith" controlKL="Pending With" [controlSource]="common.dd.PendingWith" *ngIf="ParentFormGroup.value.SubStatus === 'Pending With'"></zen-select> -->
+            <zen-select class="col-md-3" controlKey="Complexity" controlKL="Complexity" [controlSource]="common.dd.Complexity" *ngIf="ParentFormGroup.value.SubStatus === 'Completed'"></zen-select>
+            <zen-input class="col-md-3" controlKey="OracleContractNumber" controlKL="Oracle Contract Number" *ngIf="ParentFormGroup.value.SubStatus === 'Completed'"></zen-input>
+            <zen-input class="col-md-3" controlKey="EffortsInHours" controlKL="Efforts (In Hours)" controlType="number" *ngIf="ParentFormGroup.value.SubStatus === 'Completed'"></zen-input>
+        </div>
+    </div>
+</fieldset>

@@ -1,0 +1,76 @@
+<div class="container">
+    <input id="file" type="file" (change)="common.onFileSelected($event)" multiple /> 
+    <label  for="file" class="header"> 
+        <zen-icon class="icon" [iconName]="'fileupload'" aria-label="delete" [size]="100"></zen-icon>
+    <p>Browse File to upload!</p>
+    </label> 
+  <div class="footer" *ngFor="let Items of common.selectedFiles" [title]="Items.name"> 
+    <img class="mr-3" src="./assets/svg/{{Items.name | filename}}.png" width="30">
+    <p class="text-truncate">{{Items.name}}</p>
+    <zen-icon class="icon" [iconName]="'delete-1'" [size]="25" aria-label="delete"></zen-icon>
+  </div> 
+  <div class="footer" *ngFor="let Items of itemAttachments" [title]="Items.FileName"> 
+    <a href="{{Items.ServerRelativeUrl}}" target="_blank"><img class="mr-3" src="./assets/svg/{{Items.ServerRelativeUrl | filename}}.png" width="30"></a>
+    <p class="text-truncate" >{{Items.FileName}}</p>
+    <zen-icon class="icon" [iconName]="'delete-1'" [size]="25" aria-label="delete"></zen-icon>
+  </div> 
+</div>
+
+
+<!-- <div class="form-group col-md-12">
+    <label for="file-upload" class="zen-btn zen-btn-long zen-btn-primary">
+        <zen-icon [iconName]="'attachment'" class="zen-btn-icon" role="button" [size]="30" aria-label="Home"></zen-icon>
+        <div class="zen-btn-text">Add Attachment</div>
+    </label>
+    <input type="file" id="file-upload" (change)="common.onFileSelected($event)" multiple />
+    <br />
+    <small class="text-danger">Attachment Should be less than 5 MB</small>
+    <br />
+    <small class="text-danger" *ngIf="common.attachmentError == true">Uploaded Attachment has Duplicate
+        Files</small>
+</div>
+<div class="col-md-12">
+    <div class="row row-cols-md-1">
+        <div class="col mb-2" *ngFor="let Items of common.selectedFiles">
+            <div class="card h-100 shadow-sm border bg-light">
+                <div class="card-body font-weight-bold text-muted">
+                    <div class="row text-muted" role="button">
+                        <div class="form-group col-md-2 align-self-center">
+                            <img class="mr-3" src="./assets/svg/{{Items.name | filename}}.png" width="40">
+                        </div>
+                        <div class="form-group col-md-8 align-self-center">
+                            <h6 class="font-weight-bold text-left">{{Items.name}}</h6>
+                        </div>
+                        <div class="form-group col-md-2 text-right align-self-center">
+                            <a><i class="bi bi-arrow-right-circle-fill"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-md-12">
+    <div class="row row-cols-md-1" style="max-height: 200px; overflow-y: auto">
+        <div class="col mb-2" *ngFor="let Items of common.ItemAttachments">
+            <div class="card h-100 shadow-sm border bg-light">
+                <div class="card-body text-muted">
+                    <div class="row text-muted" role="button">
+                        <div class="form-group col-md-2 align-self-center">
+                            <img class="mr-3" src="./assets/svg/{{Items.ServerRelativeUrl | filename}}.png" width="40">
+                        </div>
+                        <div class="form-group col-md-8 align-self-center">
+                            <h6 class="text-left">{{Items.FileName}}</h6>
+                        </div>
+                        <div class="form-group col-md-2 text-right align-self-center">
+                            <a href="{{Items.ServerRelativeUrl}}" target="_blank">
+                                <zen-icon [iconName]="'viewdoc'" class="zen-btn-icon" role="button" [size]="30"
+                                    aria-label="viewDoc"></zen-icon>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->

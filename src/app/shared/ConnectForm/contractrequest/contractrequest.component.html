@@ -1,0 +1,39 @@
+<fieldset class="row" [formGroup]="ContractRequestForm" [disabled]="ParentFormGroup.value.Id">
+    <div class="col-md-12">
+        <div class="row" data-bs-toggle="collapse" href="#contractrequestdetails" role="button" aria-expanded="false">
+            <div class="col-md-12 header">
+                <h1>Contract Request Details</h1>
+            </div>
+        </div>
+        <div class="row zen-section g-2" id="contractrequestdetails" [formGroup]="ContractRequestForm" [ngClass]="{'collapse':ParentFormGroup.value.Id}">
+            <zen-input class="col-md-4" controlKey="Title" controlKL="Request Title"></zen-input>
+            <zen-select class="col-md-3" controlKey="SubmittedBy" controlKL="Contract Submitted By" [controlSource]="common.dd.SubmittedBy"></zen-select>
+            <!-- <zen-input class="col-md-2" controlKey="DueDate" controlKL="Due Date" controlType="date"></zen-input>
+            <zen-select class="col-md-3" controlKey="Category" controlKL="Category" [controlSource]="common.dd.Category"></zen-select> -->
+            <zen-user class="col-md-3" controlKey="SourcingManager" controlKL="Sourcing Manager"></zen-user>
+            <zen-select class="col-md-3" controlKey="FAGroup" controlKL="Financial Approval Group" [controlSource]="common.dd.FAGroup"></zen-select>
+            <zen-select class="col-md-4" controlKey="BusinessUnit" controlKL="Business Unit" [controlSource]="common.dd.BusinessUnit"></zen-select>
+            <zen-select class="col-md-4" controlKey="MGHLegalEntity" controlKL="Entity" [controlSource]="common.dd.MGHLegalEntity"></zen-select>
+            <zen-input class="col-md-4" controlKey="SupplierName" controlKL="Supplier Name"></zen-input>
+            <zen-input class="col-md-4" controlKey="SupplierContact" controlKL="Supplier Contact"></zen-input>
+            <zen-select class="col-md-4" controlKey="SupplierFTE" controlKL="Number of Supplier full time employees" [controlSource]="common.dd.SupplierFTE"></zen-select>
+            <zen-select class="col-md-4" controlKey="IsThereThirdParty" controlKL="Is There a Third Party?" [controlSource]="common.dd.IsThereThirdParty"></zen-select> 
+            <zen-select class="col-md-4" controlKey="ThirdPartyPaper" controlKL="Third Party Paper?" [controlSource]="common.dd.IsThereThirdParty"></zen-select> 
+            <zen-select class="col-md-4" controlKey="StrategicMatter" controlKL="Strategic Matter?" [controlSource]="common.dd.IsThereThirdParty"></zen-select> 
+            <zen-select class="col-md-4" controlKey="MonthEndMatter" controlKL="Month End Matter?" [controlSource]="common.dd.IsThereThirdParty"></zen-select> 
+            <zen-input class="col-md-4" controlKey="ShipToLocation" controlKL="Ship To Location"></zen-input>
+            <zen-input class="col-md-4" controlKey="ContractStartDate" controlKL="Contract Start Date" controlType="date"></zen-input>
+            <zen-input class="col-md-4" controlKey="ContractEndDate" controlKL="Contract End Date" controlType="date"></zen-input>
+            <zen-input class="col-md-4" controlKey="MGHSignatories" controlKL="Signatories"></zen-input>
+            <zen-input class="col-md-4" controlKey="SupplierSignatories" controlKL="Supplier Signatories"></zen-input>
+            <zen-textarea class="col-md-12" controlKey="DocuSignCopiedParties" controlKL="DocuSign Copied Parties"></zen-textarea>
+            <zen-select class="col-md-6" controlKey="ContractType" controlKL="Contract Type" [controlSource]="common.dd.ContractType"></zen-select> 
+            <zen-select class="col-md-6" controlKey="DocumentType" controlKL="Document Type" [controlSource]="common.dd.DocumentType"></zen-select> 
+            <zen-select class="col-md-6" controlKey="WillSupplierHaveAccessToPI" controlKL="Will Supplier have access to any Personal Information (PI) of employees or customers?" [controlSource]="common.dd.WillSupplierHaveAccessToPI"></zen-select> 
+            <zen-select class="col-md-6" controlKey="DoesSupplierUseAI" controlKL="Does the Supplier solution use Artificial Intelligence (AI)?" [controlSource]="common.dd.DoesSupplierUseAI"></zen-select> 
+            <zen-select class="col-md-6" controlKey="NonSolicit" controlKL="Include contractual prohibition on Supplier from hiring current employees (aka “Non-Solicit”)?" [controlSource]="common.dd.NonSolicit"></zen-select> 
+            <zen-select class="col-md-6" controlKey="NonCompete" controlKL="For Content Services Suppliers under SOW or Work Order only" [controlSource]="common.dd.NonCompete"></zen-select> 
+            <zen-textarea class="col-md-12" controlKey="Notes" controlKL="Notes"></zen-textarea>
+        </div>
+    </div>
+</fieldset>

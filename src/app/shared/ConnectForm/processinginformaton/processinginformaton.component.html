@@ -1,0 +1,51 @@
+<fieldset class="row" [formGroup]="PIForm" [disabled]="ParentFormGroup.value.Id">
+    <div class="col-md-12">
+        <div class="row" data-bs-toggle="collapse" href="#processinginformationdetails" role="button" aria-expanded="false">
+            <div class="col-md-12 header">
+                <h1>Processing Information</h1>
+            </div>
+        </div>
+        <div class="row zen-section g-2" id="processinginformationdetails" [formGroup]="PIForm" [ngClass]="{'collapse':ParentFormGroup.value.Id}">
+            <!-- <zen-input class="col-md-8" controlKey="Title" controlKL="Request Title"></zen-input>
+            <zen-input class="col-md-4" controlKey="ParentID" controlKL="Request ID" controlType="number"></zen-input> -->
+            
+            <zen-select class="col-md-4" controlKey="SupplierPaymentMethod" controlKL="Will Supplier be paid by any of the following method?" [controlSource]="common.dd.SupplierPaymentMethod"></zen-select>
+            <zen-select class="col-md-5" controlKey="PORequested" controlKL="Have you requested a PO using the Content Services Rate Scales/Catalog?" [controlSource]="common.dd.PORequested"></zen-select>
+            <zen-input class="col-md-3" controlKey="RequisitionNumber" controlKL="Requisition (PR#)" *ngIf="PIForm.value.PORequested === 'Yes'"></zen-input>
+            <div class="col-md-12"></div>
+            <zen-input class="col-md-3" controlKey="POCALegalEntity" controlKL="Entity (4 digits)"></zen-input>
+            <zen-input class="col-md-3" controlKey="POCAUnitCode" controlKL="Unit Code (4 digits)"></zen-input>
+            <zen-input class="col-md-3" controlKey="POCADepartmentCode" controlKL="Department Code (6 digits)"></zen-input>
+            <zen-input class="col-md-3" controlKey="POCAAccountCode" controlKL="Account Code (8 digits)"></zen-input>
+            <div class="col-md-6">
+                <div class="row g-2">
+                    <zen-input class="col-md-6" controlKey="POCAProjectCode" controlKL="Project Code (if applicable)"></zen-input>
+                    <zen-input class="col-md-6" controlKey="POCAISBNCode" controlKL="ISBN Code (if applicable)"></zen-input>
+                    <div class="form-floating col-md-4">
+                        <input class="form-control" id="CSGoodsServices"  formControlName="CSGoodsServices" placeholder="CSGoodsServices" type="text" (change)="calcProposedCA()" currencyInput (blur)="common.setDefaultValue(PIForm,$event)">
+                        <label for="CSGoodsServices">Goods/Services</label>
+                    </div>
+                    <div class="form-floating col-md-4">
+                        <input class="form-control" id="CSExpenses"  formControlName="CSExpenses" placeholder="CSExpenses" type="text" (change)="calcProposedCA()" currencyInput (blur)="common.setDefaultValue(PIForm,$event)">
+                        <label for="CSExpenses">Expenses</label>
+                    </div>
+                    <div class="form-floating col-md-4">
+                        <span class="form-control">{{PIForm.value.ProposedContractAmount | customcurrency}}</span>
+                        <label for="MonthlyPeopleGM">Proposed Contract Amount</label>
+                    </div>
+                    <!-- <zen-input class="col-md-6" controlKey="CSGoodsServices" controlKL="Goods/Services" controlType="currency"></zen-input> -->
+                    <!-- <zen-input class="col-md-6" controlKey="CSExpenses" controlKL="Expenses" controlType="currency"></zen-input> -->
+                    <!-- <zen-input class="col-md-6" controlKey="ProposedContractAmount" controlKL="Proposed Contract Amount" controlType="currency"></zen-input> -->
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="row">
+                    <zen-textarea class="col-md-12" controlKey="WorkspaceParties" controlKL="Workspace Parties (if any):"></zen-textarea>
+                </div>
+            </div>
+            <zen-user class="col-md-4" controlKey="PORequester" controlKL="PO Requester"></zen-user>
+            <zen-input class="col-md-4" controlKey="PONumber" controlKL="PO Number" *ngIf="PIForm.value.PORequested === 'Yes'"></zen-input>
+            <zen-input class="col-md-4" controlKey="FieldglassWFReqID" controlKL="Fieldglass Workforce Requisition ID" *ngIf="PIForm.value.PORequested === 'Yes'"></zen-input>
+        </div>
+    </div>
+</fieldset>

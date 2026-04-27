@@ -1,0 +1,119 @@
+<div id="MainPage" class="MainPage d-block" style="overflow-y: auto;">
+    <section class="intro">
+        <div class="container">
+            <div class="intro-text">
+                <h1>Hub</h1>
+                <p><strong>Centralize and optimize your workflow with our comprehensive Hub module.</strong>
+                    <br/>From efficiently triaging new requests to gaining insights into workload distribution and accessing essential knowledge resources, our Hub streamlines every aspect of your service delivery operations. With submodules like Triage, Queues, Workload, and Knowledge Center, empower your team to work smarter and achieve greater efficiency in managing tasks and responsibilities
+                </p>
+            </div>
+            <img class="intro-image" src="assets/svg/hub.svg" alt="hubHome">
+        </div>
+    </section>
+    <div class="container">
+        <div class="row row-cols-md-4">
+            <div class="col h-100" routerLink="/Hub/Triage">
+              <div class="zen-homecard-box">
+                <div class="zen-homecard">
+                  <div class="zen-homecard-hover"></div>
+                  <div class="zen-homecard-icon">
+                    <zen-icon [iconName]="'triage'" [size]="30"></zen-icon>
+                  </div>
+                  <div class="zen-homecard-title">
+                    <div>Triage Center</div>
+                  </div>
+                  <div class="zen-homecard-description">
+                    <p>
+                        Triage module ensures efficient handling by quickly identify and route newly created requests to the appropriate service delivery specialist.
+                    </p>
+                    <button class="zen-btn-primary" type="button" routerLink="/Hub/Triage">Go To Triage</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col h-100" routerLink="/Hub/Queues">
+              <div class="zen-homecard-box">
+                <div class="zen-homecard">
+                  <div class="zen-homecard-hover"></div>
+                  <div class="zen-homecard-icon">
+                    <zen-icon [iconName]="'decisionlog'" [size]="30"></zen-icon>
+                  </div>
+                  <div class="zen-homecard-title">
+                    <div>Queues</div>
+                  </div>
+                  <div class="zen-homecard-description">
+                    <p>
+                        Gain valuable insights into all queues, open requests and prioritize effectively to ensure timely resolution with the Queues module.
+                    </p>
+                    <button class="zen-btn-primary" type="button" routerLink="/Hub/Queues">Go To Queues</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col h-100" routerLink="/Hub/Workload">
+              <div class="zen-homecard-box">
+                <div class="zen-homecard">
+                  <div class="zen-homecard-hover"></div>
+                  <div class="zen-homecard-icon">
+                    <zen-icon [iconName]="'actionlog'" [size]="30"></zen-icon>
+                  </div>
+                  <div class="zen-homecard-title">
+                    <div>Workload</div>
+                  </div>
+                  <div class="zen-homecard-description">
+                    <p>
+                        Get a comprehensive view of service delivery specialist workloads, including open requests and estimated efforts required for completion.
+                    </p>
+                    <button class="zen-btn-primary" type="button" routerLink="/Hub/Workload">Go To Workload</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col h-100" routerLink="/Hub/KnowledgeCenter">
+                <div class="zen-homecard-box">
+                  <div class="zen-homecard">
+                    <div class="zen-homecard-hover"></div>
+                    <div class="zen-homecard-icon">
+                      <zen-icon [iconName]="'obligations'" [size]="30"></zen-icon>
+                    </div>
+                    <div class="zen-homecard-title">
+                      <div>Knowledge Center</div>
+                    </div>
+                    <div class="zen-homecard-description">
+                      <p>
+                        Access essential resources such as playbooks, templates, SOPs, and core guidance documents required for triaging specialists, contract, and service delivery specialists.
+                      </p>
+                      <button class="zen-btn-primary" type="button" routerLink="/Hub/KnowledgeCenter">Go To Knowledge Center</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+        </div>
+        <!-- <div class="row row-cols-md-3">
+            <div class="col" routerLink="/Hub/Triage">
+                <div class="lexCard hover p-2">
+                    <img src="assets/svg/register.svg" alt="Profiles" height="35px">
+                    <h3 class="lexCard-title">Triage</h3>
+                    <p class="lexCard-text">Get your daily dose of Announcements, Key Communications, information on Upcoming Events
+                    </p>
+                </div>
+            </div>
+            <div class="col" routerLink="/Hub/Queues">
+                <div class="lexCard hover p-2">
+                    <img src="assets/svg/decisionlog.svg" alt="Permissions" height="35px">
+                    <h3 class="lexCard-title">Queues</h3>
+                    <p class="lexCard-text">Get your daily dose of Announcements, Key Communications, information on Upcoming Events
+                    </p>
+                </div>
+            </div>
+            <div class="col" routerLink="/Hub/Workload">
+                <div class="lexCard hover p-2">
+                    <img src="assets/svg/actionlog.svg" alt="Settings" height="35px">
+                    <h3 class="lexCard-title">Workload</h3>
+                    <p class="lexCard-text">Assess your self-help content - Quick reference guides, FAQs, SOPs, Job Aids abd How to Videos
+                    </p>
+                </div>
+            </div>
+        </div> -->
+    </div>
+</div>

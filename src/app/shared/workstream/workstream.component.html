@@ -1,0 +1,67 @@
+<div class="modal fade" id="zenChatFormDialog" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    role="dialog" aria-labelledby="zenChatFormDialogLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content zen-card bg-white">
+            <div class="col-12 p-4">
+                <span class="zen-card-title">Select Workstream</span>
+                <zen-icon class="float-end" iconName="close" [size]=25 role="button" (click)="confirm('false')"></zen-icon>
+            </div>
+            <div class="modal-body zen-card-body">
+                <div class="row mx-1">
+                    <div class="col-md-12">
+                        <div class="radio-inputs">
+                            <!-- <label>
+                                <input class="radio-input" type="radio" name="workstream" [(ngModel)]="selectedWorkstream" value="Internal Permissions">
+                                    <span class="radio-tile">
+                                        <span class="radio-icon">
+                                            <zen-icon class="zen-btn-icon" iconName="back" [size]=50></zen-icon>
+                                        </span>
+                                        <span class="radio-label">Internal Permissions</span>
+                                    </span>
+                            </label>
+                            <label>
+                                <input checked="" class="radio-input" type="radio" name="workstream" [(ngModel)]="selectedWorkstream" value="Contract Management">
+                                <span class="radio-tile">
+                                    <span class="radio-icon">
+                                        <zen-icon class="zen-btn-icon" iconName="add" [size]=50></zen-icon>
+                                    </span>
+                                    <span class="radio-label">Contract Management</span>
+                                </span>
+                            </label>
+                            <label>
+                                <input class="radio-input" type="radio" name="workstream" [(ngModel)]="selectedWorkstream" value="Sourcing Global">
+                                <span class="radio-tile">
+                                    <span class="radio-icon">
+                                        <zen-icon class="zen-btn-icon" iconName="submit" [size]=50></zen-icon>
+                                    </span>
+                                    <span class="radio-label">Sourcing Global</span>
+                                </span>
+                            </label> -->
+                            <div class="row row-cols-md-3">
+                                <label class="col h-100 my-1"  *ngFor="let item of allWorkstreams">
+                                    <input class="radio-input" type="radio" name="workstream" [(ngModel)]="selectedWorkstream" [value]=item.Name>
+                                    <span class="radio-tile">
+                                        <span class="radio-icon">
+                                            <zen-icon class="zen-btn-icon" [iconName]=item.Icon [size]=50 ></zen-icon>
+                                        </span>
+                                        <span class="radio-label">{{item.Name}}</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 p-4 text-end">
+                <button class="zen-btn zen-btn-danger" type="button" (click)="confirm('false')">
+                    <zen-icon class="zen-btn-icon" iconName="back" [size]=25></zen-icon>
+                    <div class="zen-btn-text">Close</div>
+                </button>
+                <button class="zen-btn zen-btn-primary" type="button" (click)="sendMessage()">
+                    <zen-icon class="zen-btn-icon" iconName="submit" [size]=25></zen-icon>
+                    <div class="zen-btn-text">Continue</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

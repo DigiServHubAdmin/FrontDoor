@@ -1,0 +1,52 @@
+<ng-container #container></ng-container>
+<ng-template #defaultContent>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row">
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" routerLink="../Home" >
+                    <zen-icon [iconName]="'home'" role="button" [size]="30" aria-label="home"></zen-icon>
+                    <div class="zen-btn-text">Home</div>
+                </button>
+            </div>
+            <div class="col-md-4 text-center align-self-center">
+            </div>
+            <div class="col-md-3">
+              <div class="form-group">
+                <div class="form-group mr-1">
+                  <label for="StartDate" class="small text-muted">Start Date</label>
+                  <input type="date" 
+                    class="form-control form-control-sm border" id="StartDate" [(ngModel)]="varGroup.StartDate">
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group mr-1">
+                <label for="EndDate" class="small text-muted">End Date</label>
+                <input type="date" class="form-control form-control-sm border"
+                  id="EndDate" [(ngModel)]="varGroup.EndDate">
+              </div>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" (click)="ngOnInit()">
+                    <zen-icon [iconName]="'refresh'" role="button" [size]="30" aria-label="refresh"></zen-icon>
+                    <div class="zen-btn-text">Refresh</div>
+                </button>
+            </div>
+        </div>
+    </zen-contentcard>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row g-2">
+            <div class="col-md-12 p-4 my-3">
+              <span class="modulename float-end">Volume Trends</span>
+            </div>
+        </div>
+    </zen-contentcard>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row g-2">
+            <div class="col-md-12 p-4 my-3">
+            <span class="modulename float-end">Utilization By Business Unit</span>
+            </div>
+        </div>
+    </zen-contentcard>
+</ng-template>
+<!-- <input type="file" (change)="onFileSelected($event)" /> -->

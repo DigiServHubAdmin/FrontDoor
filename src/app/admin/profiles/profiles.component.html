@@ -1,0 +1,127 @@
+<ng-container #container></ng-container>
+<ng-template #defaultContent>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row">
+            <div class="col-md-1 text-center align-self-center">
+                <span class="zenIcon">
+                    <zen-icon  [iconName]="'home'" routerLink="../Home" role="button" [size]="30" aria-label="home"></zen-icon>
+                </span>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <span class="zenIcon">
+                    <zen-icon [iconName]="'add'" (click)="createRequest()" role="button" [size]="30" aria-label="add"></zen-icon>
+                </span>
+            </div>
+            <div class="col-md-6 text-center align-self-center">
+            </div>
+            <div class="col-md-3 ">
+                <div class="form-group">
+                    <label for="searchText" class="small text-muted">Status</label>
+                    <input class="form-control form-control-sm" id="searchText" [(ngModel)]="varGroup.searchText">
+                </div>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <span class="zenIcon">
+                    <zen-icon [iconName]="'refresh'" (click)="ngOnInit()" role="button" [size]="30" aria-label="refresh"></zen-icon>
+                </span>
+            </div>
+        </div>
+    </zen-contentcard>
+    <zen-contentcard additionalCSS="bg-white">
+        <zen-tab [tabs]=tabs defaultActiveTab="Active Users" [tabContentTemplates]=[activeProfiles,inactiveProfiles]>
+            <ng-template #activeProfiles>
+                <zen-table [columns]="tableColumns" [data]="varGroup.activeProfiles | filter: varGroup.searchText 
+                | user: 'UserName' | user: 'ReportingManager' | orderBy: 'UserName':false" [pageSize]="10" (rowClick)="loadRequestForm($event)"></zen-table>
+            </ng-template>
+            <ng-template #inactiveProfiles>
+                <zen-table [columns]="tableColumns" [data]="varGroup.InactievProfiles | filter: varGroup.searchText 
+                | user: 'UserName' | user: 'ReportingManager' | orderBy: 'UserName' :false" [pageSize]="10" (rowClick)="loadRequestForm($event)"></zen-table>
+            </ng-template>
+        </zen-tab>
+    </zen-contentcard>
+</ng-template>
+<ng-template #formContent>
+    <zen-form (close)="onClose()" (submit)="onSubmit()" additionalCSS="bg-white" 
+    [title]="profilesForm.value.UserName" [id]="profilesForm.value.Id" moduleName="Profiles">
+        <fieldset class="row mx-auto g-3" [formGroup]="profilesForm">
+            <zen-user class="col-md-4" controlKey="UserName" controlKL="User Name"></zen-user>
+            <zen-select class="col-md-3" controlKey="Title" [controlSource]="common.dd.Designation"></zen-select>
+            <zen-input class="col-md-3" controlKey="Location"></zen-input>
+            <zen-input class="col-md-2" controlKey="Timezone"></zen-input>
+            <zen-user class="col-md-4" controlKey="ReportingManager" controlKL="Reporting Manager"></zen-user>
+            <div class="col-md-3 align-self-center">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="IsSuperUser" formControlName="IsSuperUser">
+                    <label class="form-check-label" for="IsSuperUser">Is Super User</label>
+                </div>
+            </div>
+            <div class="col-md-3 align-self-center">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="IsDeliveryLeadership" formControlName="IsDeliveryLeadership">
+                    <label class="form-check-label" for="IsDeliveryLeadership">Is Delivery Leadership</label>
+                </div>
+            </div>
+            <div class="col-md-4 align-self-center">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="IsIndustryLead" formControlName="IsIndustryLead">
+                    <label class="form-check-label" for="IsIndustryLead">Is Industry Lead</label>
+                </div>
+                <div class="small font-weight-bold text-muted mt-2" *ngIf="profilesForm.value.IsIndustryLead">
+                    <div class="form-floating">
+                        <select class="form-select" id="IndustriesSupported" aria-label="Floating label select example" #IndustriesSupportedValue (change)="addTagValue('IndustriesSupported',IndustriesSupportedValue.value)">
+                          <option selected>Open this select menu</option>
+                          <option *ngFor=" let Items of common.dd.Industry" value="{{Items.value}}">{{Items.value}}</option>
+                        </select>
+                        <label for="IndustriesSupported">IndustriesSupported</label>
+                    </div>
+                    <div class="border p-1 my-1 bg-light" *ngIf="varGroup.IndustriesSupported?.length>0">
+                        <div class="pb-1" *ngFor="let Items of varGroup.IndustriesSupported">
+                            <span>{{Items.value}} <span class="badge text-bg-danger" (click)="deleteTag('IndustriesSupported',Items)" role="button">&times;</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 align-self-center">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="IsEngagementLead" formControlName="IsEngagementLead">
+                    <label class="form-check-label" for="IsEngagementLead">IsEngagementLead</label>
+                </div>
+                <div class="small font-weight-bold text-muted mt-2" *ngIf="profilesForm.value.IsEngagementLead">
+                    <div class="form-floating">
+                        <select class="form-select" id="EngagementsSupported" aria-label="Floating label select example" #EngagementsSupportedValue (change)="addTagValue('EngagementsSupported',EngagementsSupportedValue.value)">
+                          <option selected>Open this select menu</option>
+                          <option *ngFor=" let Items of common.dd.Industry" value="{{Items.value}}">{{Items.value}}</option>
+                        </select>
+                        <label for="EngagementsSupported">Engagements Supported</label>
+                      </div>
+                    <div class="border p-1 my-1 bg-light" *ngIf="varGroup.EngagementsSupported?.length>0">
+                        <div class="pb-1" *ngFor="let Items of varGroup.EngagementsSupported">
+                            <span>{{Items.value}} <span class="badge text-bg-danger" (click)="deleteTag('EngagementsSupported',Items)" role="button">&times;</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 align-self-center">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="IsEngagementCollaborator" formControlName="IsEngagementCollaborator">
+                    <label class="form-check-label" for="IsEngagementCollaborator">IsEngagementCollaborator</label>
+                </div>
+                <div class="small font-weight-bold text-muted mt-2" *ngIf="profilesForm.value.IsEngagementCollaborator">
+                    <div class="form-floating">
+                        <select class="form-select" id="EngagementsSupported" aria-label="Floating label select example" #EngagementsSupportedValue1 (change)="addTagValue('EngagementsSupported',EngagementsSupportedValue1.value)">
+                          <option selected>Open this select menu</option>
+                          <option *ngFor=" let Items of common.dd.Industry" value="{{Items.value}}">{{Items.value}}</option>
+                        </select>
+                        <label for="EngagementsSupported">Engagements Supported</label>
+                      </div>
+                    <div class="border p-1 my-1 bg-light" *ngIf="varGroup.EngagementsSupported?.length>0">
+                        <div class="pb-1" *ngFor="let Items of varGroup.EngagementsSupported">
+                            <span>{{Items.value}} <span class="badge text-bg-danger" (click)="deleteTag('EngagementsSupported',Items)" role="button">&times;</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <zen-select class="col-md-3" controlKey="Status" [controlSource]="common.dd.ProfileStatus"></zen-select>
+        </fieldset>
+    </zen-form>
+</ng-template>

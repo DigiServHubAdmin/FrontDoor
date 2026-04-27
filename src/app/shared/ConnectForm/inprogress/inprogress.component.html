@@ -1,0 +1,24 @@
+<fieldset class="row" [disabled]="common.statusArray.indexOf(ParentFormGroup.value.Status)<=2" *ngIf="common.statusArray.indexOf(ParentFormGroup.value.Status)>=4">
+    <div class="col-md-12">
+        <div class="row" data-bs-toggle="collapse" href="#inprogressdetails" role="button" aria-expanded="false">
+            <div class="col-md-12 header">
+                <h1>Work Progress Details</h1>
+            </div>
+        </div>
+        <div class="row zen-section g-2" id="inprogressdetails" [ngClass]="{'collapse':common.statusArray.indexOf(ParentFormGroup.value.Status)<=2}">
+            <!-- <zen-select class="col-md-3" controlKey="SubStatus" controlKL="Assigned Status" [controlSource]="common.dd.AssignedStatus" *ngIf="ParentFormGroup.value.Status === 'Assigned'"></zen-select> -->
+            <!-- <zen-input class="col-md-3" controlKey="AAcknowledgedDate" controlKL="Assignee Acknowledged Date" *ngIf="ParentFormGroup.value.AAcknowledgedDate" controlType="date"></zen-input> -->
+            <!-- <zen-input class="col-md-3" controlKey="InProgressDate" controlKL="InProgress Date" *ngIf="ParentFormGroup.value.InProgressDate" controlType="date"></zen-input> -->
+            <zen-select class="col-md-3" controlKey="SubStatus" controlKL="In Progress Status" [controlSource]="common.dd.InProgressStatus" *ngIf="ParentFormGroup.value.Status === 'In Progress'"></zen-select>            
+            <zen-select class="col-md-3" controlKey="Complexity" controlKL="Complexity" [controlSource]="common.dd.Complexity" *ngIf="ParentFormGroup.value.SubStatus === 'Review Completed'"></zen-select>
+            <!-- <zen-input class="col-md-2" controlKey="OracleContractNumber" controlKL="Oracle Contract Number" *ngIf="ParentFormGroup.value.SubStatus === 'Review Completed'"></zen-input> -->
+            <zen-input class="col-md-2" controlKey="EffortsInHours" controlKL="Efforts (In Hours)" controlType="number" *ngIf="ParentFormGroup.value.SubStatus === 'Review Completed'"></zen-input>
+
+            <zen-select class="col-md-3" controlKey="PendingWith" controlKL="Pending With" [controlSource]="common.dd.PendingWith" *ngIf="ParentFormGroup.value.SubStatus === 'Pending With'"></zen-select>
+            <div class="form-floating col-md-2 align-self-center">
+                <!-- <button class="btn btn-primary" type="button" (click)="generateDoc()">Generate SOW</button> -->
+            </div>
+        </div>
+    </div>
+</fieldset>
+<!-- *ngIf="ParentFormGroup.value.SubStatus === 'Completed'" -->

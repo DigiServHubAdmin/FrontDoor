@@ -1,0 +1,46 @@
+<fieldset class="row" *ngIf="common.statusArray.indexOf(ParentFormGroup.value.Status)>4">
+    <div class="col-md-12">
+        <div class="row" data-bs-toggle="collapse" href="#qcdetails" role="button" aria-expanded="false">
+            <div class="col-md-12 header">
+                <h1>Quality Check</h1>
+            </div>
+        </div>
+        <div class="row zen-section g-2" id="qcdetails">
+            <zen-select class="col-md-3" controlKey="SubStatus" controlKL="QC Status" [controlSource]="common.dd.QCStatus"></zen-select>
+        </div>
+        <div class="row zen-section g-2" id="qcdetails" [formGroup]="QCForm" *ngIf="ParentFormGroup.value.SubStatus !== 'QC Initiated'">
+            <!-- <zen-input class="col-md-5" controlKey="Title" controlKL="Request Title"></zen-input>
+            <zen-input class="col-md-4" controlKey="ParentID" controlKL="Request ID" controlType="number"></zen-input> -->
+            <div class="col-md-12">
+                <ul class="list-group">
+                    <li class="list-group-item">
+                        <div class="form-check form-switch form-check-reverse">
+                            <input class="form-check-input" type="checkbox" id="InScope" formControlName="InScope">
+                            <label class="form-check-label float-start" for="InScope">Work is in scope for Factor?</label>
+                        </div>
+                    </li>
+                    <li class="list-group-item">
+                        <div class="form-check form-switch form-check-reverse">
+                            <input class="form-check-input" type="checkbox" id="CorrectTemplate" formControlName="CorrectTemplate">
+                            <label class="form-check-label float-start" for="CorrectTemplate">FTM has used the correct (and latest) contract template</label>
+                        </div>
+                    </li>
+                    <li class="list-group-item">
+                        <div class="form-check form-switch form-check-reverse">
+                            <input class="form-check-input" type="checkbox" id="CWCheck" formControlName="CWCheck">
+                            <label class="form-check-label float-start" for="CWCheck">FTM has assessed the risk of this being a Contingent Workforce or Time & Materials matter - and, if there is a risk, has followed the necessary process - including (where necessary) drafting an email to seek Julia Stickle's approval</label>
+                        </div>  
+                    </li>
+                    <li class="list-group-item">
+                        <div class="form-check form-switch form-check-reverse">
+                            <input class="form-check-input" type="checkbox" id="PrivacyCheck" formControlName="PrivacyCheck">
+                            <label class="form-check-label float-start" for="PrivacyCheck">FTM has assesed the need for a DPA (if any PII boxes have been checked on the CRF or quivalent) - and whether a DPA is already in place</label>
+                        </div>
+                    </li>                   
+                </ul>
+            </div>
+            <zen-textarea class="col-md-12" controlKey="Comments" controlKL="Description of Change"></zen-textarea>
+        </div>
+
+    </div>
+</fieldset>

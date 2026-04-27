@@ -1,0 +1,25 @@
+<fieldset class="row" [formGroup]="masterAgreementForm" [disabled]="ParentFormGroup.value.Id">
+    <div class="col-md-12">
+        <div class="row" data-bs-toggle="collapse" href="#masteragreementdetails" role="button" aria-expanded="false">
+            <div class="col-md-12 header">
+                <h1>Master Agreement</h1>
+            </div>
+        </div>
+        <div class="row zen-section g-2" id="masteragreementdetails" [formGroup]="masterAgreementForm" [ngClass]="{'collapse':ParentFormGroup.value.Id}">
+            <!-- <zen-input class="col-md-8" controlKey="Title" controlKL="Request Title"></zen-input>
+            <zen-input class="col-md-4" controlKey="ParentID" controlKL="Request ID" controlType="number"></zen-input> -->
+            <zen-input class="col-md-8" controlKey="ContractTitle" controlKL="Contract Title"></zen-input>
+            <zen-select class="col-md-4" controlKey="LocationOfServices" controlKL="Location of Services" [controlSource]="common.dd.LocationOfServices"></zen-select>
+            <zen-textarea  class="col-md-12" controlKey="DescriptionOfServices" controlKL="Description of Services"></zen-textarea>
+            <zen-input class="col-md-3" controlKey="GoverningTerms" controlKL="Name of Governing Terms"></zen-input>
+            <zen-input class="col-md-3" controlKey="GTEffectiveDate" controlKL="Effective Date of Governing Terms" controlType="date"></zen-input>
+            <zen-input class="col-md-3" controlKey="ApplicableAddendum" controlKL="Applicable Addendum (if any)"></zen-input>
+            <zen-input class="col-md-3" controlKey="AAEffectiveDate" controlKL="Effective Date of Addendum:" controlType="date"></zen-input>
+            <zen-input class="col-md-4" controlKey="SupplierProjectManager" controlKL="Supplier Project Manager"></zen-input>
+            <zen-input class="col-md-4" controlKey="SupplierKeyPersonanel" controlKL="Supplier Key Personnel (if any)"></zen-input>
+            <zen-input class="col-md-4" controlKey="MGHProjectManager" controlKL="Project Manager (if any)"></zen-input>
+            <zen-input class="col-md-6" controlKey="ProductTitle" controlKL="Product Title"></zen-input>
+            <!-- <zen-input class="col-md-4" controlKey="ProposedContractAmount" controlKL="Proposed Contract Amount"></zen-input> -->
+        </div>
+    </div>
+</fieldset>

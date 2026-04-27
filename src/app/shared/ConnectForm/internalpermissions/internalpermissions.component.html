@@ -1,0 +1,87 @@
+<fieldset class="row" [formGroup]="InternalPermissionsForm" [disabled]="ParentFormGroup.value.Id">
+    <div class="col-md-12">
+        <div class="row" data-bs-toggle="collapse" href="#FileRequest" role="button" aria-expanded="false">
+            <div class="col-md-12 header">
+                <h1>File Request</h1>
+            </div>
+        </div>
+        <div class="row zen-section g-2" id="FileRequest" [formGroup]="InternalPermissionsForm" [ngClass]="{'collapse':ParentFormGroup.value.Id}">
+            <zen-input class="col-md-3" controlKey="ISBN" controlKL="ISBN-10"></zen-input>
+            <zen-input class="col-md-3" controlKey="ContentAuthor" controlKL="Author"></zen-input>
+            <!-- <zen-input class="col-md-3" controlKey="Title" controlKL="Title"></zen-input> -->
+            <zen-input class="col-md-3" controlKey="Edition" controlKL="Edition"></zen-input>
+            <zen-input class="col-md-3" controlKey="Copyright" controlKL="Copyright"></zen-input>
+            <zen-select class="col-md-3" controlKey="FileFormat" controlKL="File Format" [controlSource]="common.dd.FileFormat"></zen-select>
+            <zen-input class="col-md-4" controlKey="ChaptersRequested" controlKL="Chapters Requested"></zen-input>
+            <zen-input class="col-md-3" controlKey="RequestorEmailAddress" controlKL="Requestor Email Address"></zen-input>
+            <!-- <zen-input class="col-md-3" controlKey="DueDate" controlKL="DueDate" controlType="date"></zen-input> -->
+        </div>
+    </div>
+</fieldset>
+<fieldset class="row" [formGroup]="InternalPermissionsForm" [disabled]="ParentFormGroup.value.Id">
+    <div class="col-md-12">
+        <div class="row" data-bs-toggle="collapse" href="#AdditionalInformation" role="button" aria-expanded="false">
+            <div class="col-md-12 header">
+                <h1>Additional Information</h1>
+            </div>
+        </div>
+        <div class="row zen-section g-2" id="AdditionalInformation" [formGroup]="InternalPermissionsForm" [ngClass]="{'collapse':ParentFormGroup.value.Id}">
+            <zen-input class="col-md-4" controlKey="SalesRepRequestingFiles" controlKL="Sales Rep Requesting Files"></zen-input>
+            <zen-input class="col-md-4" controlKey="CourseName" controlKL="Course Name"></zen-input>
+            <zen-input class="col-md-4" controlKey="StudentsAccessingContent" controlKL="Number of Students Accessing Content" controlType="number"></zen-input>
+            <div class="col-md-6">
+                <div class="row g-2">
+                    <zen-input class="col-md-6" controlKey="ProfessorName" controlKL="Professor Name"></zen-input>
+                    <zen-input class="col-md-6" controlKey="SchoolName" controlKL="School Name"></zen-input>
+                    <zen-textarea class="col-md-12" controlKey="SchoolAddress" controlKL="School Address"></zen-textarea>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <zen-textarea class="col-md-12" controlKey="ReasonForAdditionalContent" [cRows]='10' controlKL="Reason For Additional Content"></zen-textarea>
+            </div>
+        </div>
+    </div>
+</fieldset>
+<fieldset class="row" [formGroup]="InternalPermissionsForm" [disabled]="ParentFormGroup.value.Id">
+    <div class="col-md-12">
+        <div class="row" data-bs-toggle="collapse" href="#SpecialComments" role="button" aria-expanded="false">
+            <div class="col-md-12 header">
+                <h1>Special Comments</h1>
+            </div>
+        </div>
+        <div class="row zen-section g-2" id="SpecialComments" [formGroup]="InternalPermissionsForm" [ngClass]="{'collapse':ParentFormGroup.value.Id}">
+            <zen-textarea class="col-md-12" controlKey="SpecialComments" controlKL="Special Comments"></zen-textarea>
+        </div>
+    </div>
+</fieldset>
+<fieldset [formGroup]="ParentFormGroup" id="actionContainer">
+    <ng-container #additionalInfo></ng-container>
+</fieldset>
+<ng-template #OutcomeSection>
+    <fieldset class="row" [formGroup]="InternalPermissionsForm">
+        <div class="col-md-12">
+            <div class="row" data-bs-toggle="collapse" href="#Outcome" role="button" aria-expanded="false">
+                <div class="col-md-12 header">
+                    <h1>Outcome</h1>
+                </div>
+            </div>
+            <div class="row zen-section g-2" id="Outcome">
+                <zen-select class="col-md-4" controlKey="ECCPStatus" controlKL="ECCP Status" [controlSource]="common.dd.ECCPStatus"></zen-select>
+                <zen-select class="col-md-4" controlKey="TPContent" controlKL="TPContent" [controlSource]="common.dd.TPContent"></zen-select>
+                <zen-select class="col-md-4" controlKey="Template" controlKL="Template" [controlSource]="common.dd.IPTemplate"></zen-select>
+                <div class="col-md-12" *ngIf="InternalPermissionsForm.value.ECCPStatus && InternalPermissionsForm.value.TPContent && InternalPermissionsForm.value.Template ">
+                    <button class="zen-btn zen-btn-long zen-btn-primary" type="button" (click)="generateDoc()">
+                        <zen-icon [iconName]="'submit'" class="zen-btn-icon"  role="button" [size]="30" aria-label="Generate Agmt"></zen-icon>
+                        <div class="zen-btn-text">Generate Agmt</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+</ng-template>
+
+<!-- { InternalName: 'ECCPStatus', FieldTypeKind: FieldTypes.Text, fieldProps: fieldProps.Text },
+{ InternalName: 'TPContent', FieldTypeKind: FieldTypes.Text, fieldProps: fieldProps.Text },
+{ InternalName: 'DocuSignId', FieldTypeKind: FieldTypes.Text, fieldProps: fieldProps.Text },
+{ InternalName: 'DocuSignStatus', FieldTypeKind: FieldTypes.Text, fieldProps: fieldProps.Text },
+{ InternalName: 'Template', FieldTypeKind: FieldTypes.Text, fieldProps: fieldProps.Text }, -->

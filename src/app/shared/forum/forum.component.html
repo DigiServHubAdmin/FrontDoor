@@ -1,0 +1,246 @@
+<ng-container #container></ng-container>
+<ng-template #defaultContent>
+    <!-- <zen-summarycard [SummaryItems]="varGroup.summaryItems" additionalCSS="mt-0"></zen-summarycard> -->
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row">
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" routerLink="../Home" >
+                    <zen-icon [iconName]="'home'" role="button" [size]="30" aria-label="home"></zen-icon>
+                    <div class="zen-btn-text">Home</div>
+                </button>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" (click)="createRequest()">
+                    <zen-icon [iconName]="'submit'" role="button" [size]="30" aria-label="sumit"></zen-icon>
+                    <div class="zen-btn-text">ADD</div>
+                </button>
+            </div>
+            <div class="col-md-4 text-center align-self-center">
+            </div>
+            <div class="col-md-3">
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label for="searchText" class="small text-muted">Search</label>
+                    <input class="form-control form-control-sm" id="searchText" [(ngModel)]="varGroup.searchText" autocomplete="off">
+                </div>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" (click)="ngOnInit()">
+                    <zen-icon [iconName]="'refresh'" role="button" [size]="30" aria-label="refresh"></zen-icon>
+                    <div class="zen-btn-text">Refresh</div>
+                </button>
+            </div>
+        </div>
+    </zen-contentcard>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row">
+            <div class="col-md-12">
+                <div style="height: 500px !important; overflow-y: auto">
+                  <div class="list-group text-left">
+                    <a class="list-group-item list-group-item-action" *ngFor="let Items of varGroup.ForumItems"
+                      (click)="loadRequestForm(Items)" role="button">
+                      <div class="row p-0">
+                        <div class="col-md-1 text-center align-self-center">
+                            <img class="align-self-center mr-3 img-thumbnail" src="/_layouts/15/userphoto.aspx?size=M&username={{Items.Author.EMail}}" alt="">
+                        </div>
+                        <div class="col-md-9 text-truncate">
+                          <div class="row p-0">
+                            <div class="col-md-12 text-truncate">
+                              <h6 class="mb-1">{{Items.Title}}</h6>
+                            </div>
+                            <div class="col-md-12 text-truncate">
+                              <small>Created on {{Items.Created | date }} | </small>
+                              <small>Last Modified By {{Items.Editor.Title }}</small>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-2 text-center">
+                          <small class="badge bg-primary">{{Items.Status}}</small><br />
+                          <small class="font-weight-bold text-center text-truncate">{{Items.Modified | dateAgo}}</small><br />
+                        </div>
+                        <div class="col-md-12 text-truncate p-1">
+                            <p class="card-text text-wrap">{{Items.Message}}</p>
+                        </div>
+                        <div class="col-md-12 text-truncate p-1">
+                            <span *ngFor="let tag of Items.Tags">
+                                <span class="badge text-bg-secondary zen-btn-primary strong me-md-2">{{tag.value}}</span>
+                            </span>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+        </div>
+        <!-- <zen-tab [tabs]=tabs defaultActiveTab="All Posts" [tabContentTemplates]=[activeRequests,completedRequests]>
+            <ng-template #activeRequests>
+                <div class="row row-cols-md-2">
+                    <div class="col-md p-2" *ngFor="let Items of varGroup.ForumItems">
+                        <div class="lexCard">
+                            <div class="card-body"
+                                (click)="loadRequestForm(Items);"
+                                role="button">
+                                <div class="form-row text-muted">
+                                    <div class="form-group col-md-2 align-self-center">
+                                        <img class="align-self-center mr-3 img-thumbnail"
+                                            src="/_layouts/15/userphoto.aspx?size=M&username={{Items.Author.EMail}}" alt="">
+                                    </div>
+                                    <div class="form-group col-md-10 align-self-center">
+                                        <h6 class="card-title text-muted text-truncate">
+                                            <strong>{{Items.Author.Title}}</strong></h6>
+                                        <p class="font-weight-bold text-left">{{Items.Author.EMail}}</p>
+                                    </div>
+                                    <div class="form-group col-md-12 text-right align-self-center pb-1">
+                                        <span *ngFor="let tag of Items.Tags">
+                                            <span
+                                                class="badge badge-secondary text-center strong mr-1">{{tag.value}}</span>
+                                        </span>
+                                    </div>
+                                    <div class="form-group col-md-12 align-self-center pb-1">
+                                        <h6 class="card-title text-muted text-truncate">
+                                            <strong>{{Items.Title}}</strong></h6>
+                                    </div>
+                                    <div class="form-group col-md-12 align-self-center pb-1">
+                                        <p class="card-text bulletinBody">{{Items.Message}}</p>
+                                    </div>
+                                    <div class="form-group col-md-6 align-self-center text-left pt-1">
+                                        <small class="font-weight-bold">
+                                            <i class="material-icons icon text-secondary"
+                                                style="font-size: 12px; vertical-align: bottom;">visibility</i>
+                                            {{Items.ViewCount}} Views |
+                                            <i class="material-icons icon text-secondary"
+                                                style="font-size: 12px; vertical-align: bottom;">calendar_month</i>{{Items.Created
+                                            | dateAgo}}
+                                        </small>
+                                    </div>
+                                    <div class="form-group col-md-6 align-self-center text-right pt-1">
+                                        <div class="text-right"><strong><small
+                                                    class="text-muted">{{Items.Status}} | Expires on
+                                                    {{Items.Validity | date}}</small></strong></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ng-template>
+            <ng-template #completedRequests>
+                <div class="row row-cols-md-2">
+                    <div class="col-md p-2" *ngFor="let Items of varGroup.MyForumItems">
+                        <div class="lexCard">
+                            <div class="card-body"
+                                (click)="loadRequestForm(Items);"
+                                role="button">
+                                <div class="form-row text-muted">
+                                    <div class="form-group col-md-2 align-self-center">
+                                        <img class="align-self-center mr-3 img-thumbnail"
+                                            src="/_layouts/15/userphoto.aspx?size=M&username={{Items.Author.EMail}}" alt="">
+                                    </div>
+                                    <div class="form-group col-md-10 align-self-center">
+                                        <h6 class="card-title text-muted text-truncate">
+                                            <strong>{{Items.Author.Title}}</strong></h6>
+                                        <p class="font-weight-bold text-left">{{Items.Author.EMail}}</p>
+                                    </div>
+                                    <div class="form-group col-md-12 text-right align-self-center pb-1">
+                                        <span *ngFor="let tag of Items.Tags">
+                                            <span
+                                                class="badge badge-secondary text-center strong mr-1">{{tag.value}}</span>
+                                        </span>
+                                    </div>
+                                    <div class="form-group col-md-12 align-self-center pb-1">
+                                        <h6 class="card-title text-muted text-truncate">
+                                            <strong>{{Items.Title}}</strong></h6>
+                                    </div>
+                                    <div class="form-group col-md-12 align-self-center pb-1">
+                                        <p class="card-text bulletinBody">{{Items.Message}}</p>
+                                    </div>
+                                    <div class="form-group col-md-6 align-self-center text-left pt-1">
+                                        <small class="font-weight-bold">
+                                            <i class="material-icons icon text-secondary"
+                                                style="font-size: 12px; vertical-align: bottom;">visibility</i>
+                                            {{Items.ViewCount}} Views |
+                                            <i class="material-icons icon text-secondary"
+                                                style="font-size: 12px; vertical-align: bottom;">calendar_month</i>{{Items.Created
+                                            | dateAgo}}
+                                        </small>
+                                    </div>
+                                    <div class="form-group col-md-6 align-self-center text-right pt-1">
+                                        <div class="text-right"><strong><small
+                                                    class="text-muted">{{Items.Status}} | Expires on
+                                                    {{Items.Validity | date}}</small></strong></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ng-template>
+        </zen-tab> -->
+    </zen-contentcard>
+</ng-template>
+<ng-template #formContent>
+    <zen-form (close)="onClose()" (submit)="onSubmit()" additionalCSS="bg-white"
+    [title]="forumForm.value.Title" [id]="forumForm.value.Id" moduleName="Forum" [formGroup]="forumForm" [submitBtn]="false">
+        <fieldset class="row mx-auto" [disabled]="forumForm.value.Id">
+            <div class="col-md-12">
+                <div class="row" data-bs-toggle="collapse" href="#requestorDetails" role="button" aria-expanded="false">
+                    <div class="col-md-12 header">
+                        <h1>Post Details</h1>
+                    </div>
+                </div>
+                <div class="row zen-section g-2" id="requestorDetails" >
+                    <zen-input class="col-md-9" controlKey="Title" controlKL="Title"></zen-input>
+                    <zen-input class="col-md-3" controlKey="Validity" controlKL="Validity" controlType="date"></zen-input>
+                    <zen-textarea class="col-md-12" controlKey="Message" controlKL="Message"></zen-textarea>
+                    <zen-select class="col-md-3" controlKey="Status" controlKL="Status" [controlSource]="common.dd.ForumStatus"></zen-select> 
+                </div>
+            </div>
+        </fieldset>
+        <fieldset class="row mx-auto">
+            <div class="col-md-12">
+                <div class="row" data-bs-toggle="collapse" href="#responses" role="button" aria-expanded="false">
+                    <div class="col-md-12 header">
+                        <h1>Response Details</h1>
+                    </div>
+                </div>
+                <div class="row zen-section g-2" id="responses" >
+                    <zen-chat [ItemDetails]="forumForm.value"></zen-chat>
+                </div>
+            </div>
+        </fieldset>
+        <div class="row mx-auto g-2 mt-4">
+            <!-- <div class="col-md-12 mx-auto">
+                <div class="row mx-3    border rounded p-2">
+                    <div class="col-md-1 text-center align-self-center">
+                        <img class="align-self-center mr-3 img-thumbnail" src="/_layouts/15/userphoto.aspx?size=M&username={{varGroup.ForumItemDetails.Author.EMail}}" alt="">
+                    </div>
+                    <div class="col-md-9 text-truncate">
+                        <div class="row p-0">
+                        <div class="col-md-12 text-truncate">
+                            <h6 class="mb-1">{{varGroup.ForumItemDetails.Title}}</h6>
+                        </div>
+                        <div class="col-md-12 text-truncate">
+                            <small>Created on {{varGroup.ForumItemDetails.Created | date }} | </small>
+                            <small>Last Modified By {{varGroup.ForumItemDetails.Editor.Title }}</small>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2 text-center">
+                        <small class="badge bg-primary">{{varGroup.ForumItemDetails.Status}}</small><br />
+                        <small class="font-weight-bold text-center text-truncate">{{varGroup.ForumItemDetails.Modified | dateAgo}}</small><br />
+                    </div>
+                    <div class="col-md-12 text-truncate p-1">
+                        <p class="card-text text-wrap">{{varGroup.ForumItemDetails.Message}}</p>
+                    </div>
+                    <div class="col-md-12 text-truncate p-1">
+                        <span *ngFor="let tag of varGroup.ForumItemDetails.Tags">
+                            <span class="badge text-bg-secondary zen-btn-primary strong me-md-2">{{tag.value}}</span>
+                        </span>
+                    </div>
+                </div>
+            </div> -->
+
+        </div>
+    </zen-form>
+</ng-template>

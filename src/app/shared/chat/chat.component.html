@@ -1,0 +1,33 @@
+<div class="row mx-1"  >
+    <div class="col-md-12">
+        <div class="px-1 bg-light shadow-sm border h-100 scrollable-div" #scrollableDiv>
+            <ul class="list-unstyled text-muted small mt-1 mb-1"
+                *ngFor="let Items of varGroup.ConnectItemVersions | orderBy : 'Id' ">
+                <li class="d-flex align-items-center align-self-center mx-2 border-bottom pb-1" *ngIf="Items.text">
+                    <div class="flex-shrink-0">
+                        <img class="img-thumbnail img-width"
+                            onerror="src='assets/svg/add.svg';"
+                            src="{{pnp.baseUrl}}/_layouts/15/userphoto.aspx?size=S&username={{Items.author.email}}"
+                            alt="...">
+                    </div>
+                    <div class="flex-grow-1 ms-3 text-truncate">
+                        <h6 class="mt-0 mb-1">{{Items.author.name}} | {{Items.createdDate | dateAgo}}</h6>
+                        <div class="p" [innerHtml]="Items.text"></div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="form-group col-md-12">
+        <textarea rows="3" [(ngModel)]="varGroup.newMessage" class="form-control form-control-sm border" id="newMessage"></textarea>
+        <label for="newMessage">Start your conversation here...</label>
+    </div>
+    <div class="form-group col-md-12">
+        <div class="text-end w-100">
+            <button class="zen-btn zen-btn-primary" type="button" (click)="sendMessage()">
+                <zen-icon [iconName]="'submit'" role="button" [size]="30" aria-label="submit"></zen-icon>
+                <div class="zen-btn-text">Send</div>
+            </button>
+        </div>
+    </div>
+</div>

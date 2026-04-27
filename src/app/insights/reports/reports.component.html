@@ -1,0 +1,69 @@
+<ng-container #container></ng-container>
+
+<ng-template #defaultContent>
+    <zen-summarycard [SummaryItems]="varGroup.summaryItems" additionalCSS="mt-0"></zen-summarycard>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row">
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" routerLink="../Home" >
+                    <zen-icon [iconName]="'home'" role="button" [size]="30" aria-label="home"></zen-icon>
+                    <div class="zen-btn-text">Home</div>
+                </button>
+            </div>
+            <div class="col-md-4 text-center align-self-center">
+            </div>
+            <div class="col-md-3">
+              <div class="form-group">
+                <div class="form-group mr-1">
+                  <label for="StartDate" class="small text-muted">Start Date</label>
+                  <input type="date" 
+                    class="form-control form-control-sm border" id="StartDate" [(ngModel)]="varGroup.StartDate">
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group mr-1">
+                <label for="EndDate" class="small text-muted">End Date</label>
+                <input type="date" class="form-control form-control-sm border"
+                  id="EndDate" [(ngModel)]="varGroup.EndDate">
+              </div>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" (click)="ngOnInit()">
+                    <zen-icon [iconName]="'refresh'" role="button" [size]="30" aria-label="refresh"></zen-icon>
+                    <div class="zen-btn-text">Refresh</div>
+                </button>
+            </div>
+        </div>
+    </zen-contentcard>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row g-2">
+            <div class="col-md-12 p-4 my-3">
+              <span class="modulename float-end">Volume Reports</span>
+            </div>
+        </div>
+    </zen-contentcard>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row g-2">
+            <div class="col-md-12 p-4 my-3">
+              <span class="modulename float-end">Utilization Reports</span>
+            </div>
+            <div class="col-md-12 p-4 my-3">
+              <zen-tab [tabs]=tabs defaultActiveTab="By Strategic Matters" [tabContentTemplates]=[activeRequests,activeTasks,completedRequests,CompletedTasks]>
+                <ng-template #activeRequests>
+                    <zen-table [columns]="tableColumns" [data]="varGroup.strategicMatter | filter: varGroup.searchText | formatDate:'SubmittedDate' | formatDate:'DueDate' | user: 'Requestor' | user: 'SourcingManager'" [pageSize]="10"></zen-table>
+                </ng-template>
+                <ng-template #activeTasks>
+                    <zen-table [columns]="tableColumns" [data]="varGroup.monthEndMatters | filter : varGroup.searchText | formatDate:'SubmittedDate' | formatDate:'DueDate' | user: 'Requestor' | user: 'SourcingManager'" [pageSize]="10"></zen-table>
+                </ng-template>
+                <ng-template #completedRequests>
+                    <zen-table [columns]="tableColumns" [data]="varGroup.supplierAccessToPI | filter: varGroup.searchText | formatDate:'SubmittedDate' | formatDate:'DueDate' | user: 'Requestor' | user: 'SourcingManager'" [pageSize]="10"></zen-table>
+                </ng-template>
+                <ng-template #CompletedTasks>
+                    <zen-table [columns]="tableColumns" [data]="varGroup.thirdPartyPaper | filter : varGroup.searchText | formatDate:'SubmittedDate' | formatDate:'DueDate' | user: 'Requestor' | user: 'SourcingManager' " [pageSize]="10"></zen-table>
+                </ng-template>
+            </zen-tab>
+            </div>
+        </div>
+    </zen-contentcard>
+</ng-template>

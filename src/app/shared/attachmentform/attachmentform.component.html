@@ -1,0 +1,80 @@
+<div class="modal fade" id="zenAttachmentFormDialog" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    role="dialog" aria-labelledby="zenAttachmentFormDialogLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content zen-card bg-white">
+            <div class="col-12 p-4">
+                <span class="zen-card-title">Attachments</span>
+                <zen-icon class="float-end" iconName="close" [size]=25 role="button" (click)="confirm(false)"></zen-icon>
+            </div>
+            <div class="modal-body zen-card-body">
+                <div class="form-group col-md-12">
+                    <label for="file-upload" class="zen-btn zen-btn-long zen-btn-primary">
+                        <zen-icon [iconName]="'attachment'" class="zen-btn-icon"  role="button" [size]="30" aria-label="Home"></zen-icon>
+                        <div class="zen-btn-text">Add Attachment</div>
+                    </label>
+                    <input type="file" id="file-upload" (change)="common.onFileSelected($event)" multiple />
+                    <br />
+                    <small class="text-danger">Attachment Should be less than 5 MB</small>
+                    <br />
+                    <small class="text-danger" *ngIf="common.attachmentError == true">Uploaded Attachment has Duplicate
+                        Files</small>
+                    </div>
+                    <div class="col-md-12">
+                    <div class="row row-cols-md-2">
+                        <div class="col mb-2" *ngFor="let Items of common.selectedFiles">
+                        <div class="card h-100 shadow-sm border bg-light">
+                            <div class="card-body font-weight-bold text-muted">
+                            <div class="row text-muted" role="button">
+                                <div class="form-group col-md-2 align-self-center">
+                                <img class="mr-3" src="./assets/svg/{{Items.name | filename}}.png" width="40">
+                                </div>
+                                <div class="form-group col-md-8 align-self-center">
+                                <h6 class="font-weight-bold text-left">{{Items.name}}</h6>
+                                </div>
+                                <div class="form-group col-md-2 text-right align-self-center">
+                                <a><i class="bi bi-arrow-right-circle-fill"></i></a>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="col-md-12">
+                    <div class="row row-cols-md-2" style="max-height: 200px; overflow-y: auto">
+                        <div class="col mb-2" *ngFor="let Items of common.ItemAttachments">
+                        <div class="card h-100 shadow-sm border bg-light">
+                            <div class="card-body text-muted">
+                            <div class="row text-muted" role="button">
+                                <div class="form-group col-md-2 align-self-center">
+                                <img class="mr-3" src="./assets/svg/{{Items.ServerRelativeUrl | filename}}.png" width="40">
+                                </div>
+                                <div class="form-group col-md-8 align-self-center">
+                                <h6 class="text-left">{{Items.FileName}}</h6>
+                                </div>
+                                <div class="form-group col-md-2 text-right align-self-center">
+                                <a href="{{Items.ServerRelativeUrl}}" target="_blank">
+                                    <zen-icon [iconName]="'viewdoc'" class="zen-btn-icon"  role="button" [size]="30" aria-label="viewDoc"></zen-icon>
+                                </a>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                
+            </div>
+            <div class="col-12 p-4 text-end">
+                <button class="zen-btn zen-btn-danger" type="button" (click)="confirm(false)">
+                    <zen-icon class="zen-btn-icon" iconName="back" [size]=25></zen-icon>
+                    <div class="zen-btn-text">Close</div>
+                </button>
+                <!-- <button class="zen-btn zen-btn-primary" type="button" (click)="confirm(true)">
+                    <zen-icon class="zen-btn-icon" iconName="submit" [size]=25></zen-icon>
+                    <div class="zen-btn-text">Send</div>
+                </button> -->
+            </div>
+        </div>
+    </div>
+</div>

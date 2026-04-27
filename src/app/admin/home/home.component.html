@@ -1,0 +1,91 @@
+<div id="MainPage" class="MainPage d-block" style="overflow-y: auto;">
+    <section class="intro">
+        <div class="container">
+            <div class="intro-text">
+                <h1>Administration</h1>
+                <p><strong>Administrator Settings to Manage FactorCOAL user profile access, permissions, settings and key metric configuration</strong>
+                    <br />The one stop Central Administration Hub to customize the user and management experience.
+                </p>
+            </div>
+            <img class="intro-image" src="assets/svg/adminHome-1.svg" alt="ConnectHome">
+        </div>
+    </section>
+    <div class="container">
+        <div class="row row-cols-md-3">
+            <div class="col h-100" routerLink="/Admin/Settings">
+              <div class="zen-homecard-box">
+                <div class="zen-homecard">
+                  <div class="zen-homecard-hover"></div>
+                  <div class="zen-homecard-icon">
+                    <zen-icon [iconName]="'settings'" [size]="30"></zen-icon>
+                  </div>
+                  <div class="zen-homecard-title">
+                    <div>Settings</div>
+                  </div>
+                  <div class="zen-homecard-description">
+                    <p>
+                        Fine-tune and manage various system settings and preferences with Settings. This module empowers administrators to optimize the platform according to organizational requirements.
+                    </p>
+                    <button class="zen-btn-primary" type="button" routerLink="/Admin/Settings">Go To Settings</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col h-100" routerLink="/Admin/Configuration">
+              <div class="zen-homecard-box">
+                <div class="zen-homecard">
+                  <div class="zen-homecard-hover"></div>
+                  <div class="zen-homecard-icon">
+                    <zen-icon [iconName]="'configuration'" [size]="30"></zen-icon>
+                  </div>
+                  <div class="zen-homecard-title">
+                    <div>Configuration</div>
+                  </div>
+                  <div class="zen-homecard-description">
+                    <p>
+                        Customize and tailor workflow to meet organization's specific needs with Configuration. From defining workflows to setting up user roles and permissions, this provides the flexibility and control needed to optimize operations.
+                    </p>
+                    <button class="zen-btn-primary" type="button" routerLink="/Admin/Configuration">Go To Configuration</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col h-100" routerLink="/Admin/Profiles">
+                <div class="zen-homecard-box">
+                  <div class="zen-homecard">
+                    <div class="zen-homecard-hover"></div>
+                    <div class="zen-homecard-icon">
+                      <zen-icon [iconName]="'profiles'" [size]="30"></zen-icon>
+                    </div>
+                    <div class="zen-homecard-title">
+                      <div>Profiles</div>
+                    </div>
+                    <div class="zen-homecard-description">
+                      <p>
+                        Manage user profiles and permissions effectively. From creating and editing user accounts to assigning roles, access levels, and ensures streamlined user management and secure access control within workflow platform.
+                      </p>
+                      <button class="zen-btn-primary" type="button" routerLink="/Admin/Profiles">Go To Profiles</button>
+                    </div>
+                  </div>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="row row-cols-md-2">
+            <div class="col" routerLink="/Admin/Profiles">
+                <div class="lexCard hover p-2">
+                    <img src="assets/svg/profiles.svg" alt="Profiles" height="35px">
+                    <h3 class="lexCard-title">Profiles</h3>
+                    <p class="lexCard-text">Manage FrontDoor user profile settings</p>
+                </div>
+            </div>
+            <div class="col" routerLink="/Admin/Configuration">
+                <div class="lexCard hover p-2">
+                    <img src="assets/svg/permissions.svg" alt="Permissions" height="35px">
+                    <h3 class="lexCard-title">Configuration</h3>
+                    <p class="lexCard-text">Manage FrontDoor tool settings
+                    </p>
+                </div>
+            </div>
+        </div> -->
+    </div>
+</div>

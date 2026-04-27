@@ -1,0 +1,34 @@
+<fieldset class="row" [formGroup]="TDCRForm" [disabled]="ParentFormGroup.value.Id">
+    <div class="col-md-12">
+        <div class="row" data-bs-toggle="collapse" href="#transactiondocumentchangerequestdetails" role="button" aria-expanded="false">
+            <div class="col-md-12 header">
+                <h1>Transaction Document Change Request</h1>
+            </div>
+        </div>
+        <div class="row zen-section g-2" id="transactiondocumentchangerequestdetails" [formGroup]="TDCRForm" [ngClass]="{'collapse':ParentFormGroup.value.Id}">
+            <!-- <zen-input class="col-md-8" controlKey="Title" controlKL="Request Title"></zen-input>
+            <zen-input class="col-md-4" controlKey="ParentID" controlKL="Request ID" controlType="number"></zen-input> -->
+            
+            <zen-input class="col-md-3" controlKey="CRDate" controlKL="Change Request Date" controlType="date"></zen-input>
+            <zen-input class="col-md-3" controlKey="CINumber" controlKL="Contract Identification #"></zen-input>
+            <zen-input class="col-md-6" controlKey="ContractTitle" controlKL="Contract Title"></zen-input>
+            <zen-input class="col-md-6" controlKey="SupplierName" controlKL="SupplierName"></zen-input>
+            <zen-input class="col-md-3" controlKey="CurrentSpend" controlKL="Current Spend" controlType="currency"></zen-input>
+            <zen-input class="col-md-3" controlKey="UpdatedTotalSpend" controlKL="Updated Total Spend" controlType="currency"></zen-input>
+            
+            <zen-input class="col-md-3" controlKey="TDName" controlKL="Name of Transaction Document"></zen-input>
+            <zen-input class="col-md-3" controlKey="TDEffectiveDate" controlKL="Effective Date of Transaction Document" controlType="date"></zen-input>
+            <zen-input class="col-md-3" controlKey="GoverningTerms" controlKL="Name of Governing Terms"></zen-input>
+            <zen-input class="col-md-3" controlKey="GTEffectiveDate" controlKL="Effective Date of Governing Terms" controlType="date"></zen-input>
+            <zen-input class="col-md-3" controlKey="ApplicableAddendum" controlKL="Name of Applicable Addendum (if any)"></zen-input>
+            <zen-input class="col-md-3" controlKey="AAEffectiveDate" controlKL="Effective Date of Applicable Addendum" controlType="date"></zen-input>
+            
+            <zen-input class="col-md-3" controlKey="ChangeTitle" controlKL="Title of Change"></zen-input>
+            <zen-input class="col-md-3" controlKey="TotalSpendChange" controlKL="Total Spend Change"></zen-input>
+
+            <zen-textarea class="col-md-4" controlKey="ChangeDescription" controlKL="Description of Change"></zen-textarea>
+            <zen-textarea class="col-md-4" controlKey="TimeScheduleForChange" controlKL="Time Schedule for Change"></zen-textarea>
+            <zen-textarea class="col-md-4" controlKey="AssumptionsAndImpacts" controlKL="Assumptions and Impacts"></zen-textarea>
+        </div>
+    </div>
+</fieldset>

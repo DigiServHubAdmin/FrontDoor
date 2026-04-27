@@ -1,0 +1,144 @@
+<ng-container #container></ng-container>
+<ng-template #defaultContent>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row">
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" routerLink="../Home" >
+                    <zen-icon [iconName]="'home'" role="button" [size]="30" aria-label="home"></zen-icon>
+                    <div class="zen-btn-text">Home</div>
+                </button>
+            </div>
+            <div class="col-md-4 text-center align-self-center">
+            </div>
+            <div class="col-md-3">
+              <div class="form-group">
+                <div class="form-group mr-1">
+                  <label for="StartDate" class="small text-muted">Start Date</label>
+                  <input type="date" (change)="RequestsBenchmarking();cycleTimecal()"
+                    class="form-control form-control-sm border" id="StartDate" [(ngModel)]="varGroup.StartDate">
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group mr-1">
+                <label for="EndDate" class="small text-muted">End Date</label>
+                <input type="date" (change)="RequestsBenchmarking();cycleTimecal()" class="form-control form-control-sm border"
+                  id="EndDate" [(ngModel)]="varGroup.EndDate">
+              </div>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" (click)="ngOnInit()">
+                    <zen-icon [iconName]="'refresh'" role="button" [size]="30" aria-label="refresh"></zen-icon>
+                    <div class="zen-btn-text">Refresh</div>
+                </button>
+            </div>
+        </div>
+    </zen-contentcard>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row g-2">
+            <div class="col-md-12 p-4 my-3">
+              <span class="modulename float-end">Summary Breakdown By Queue</span>
+            </div>
+            <div class="col-md-12">
+              <div class="card-body">
+                <ul class="list-group">
+                  <li class="list-group-item p-1" *ngFor="let SubItems of varGroup.AvgTimeBenchmarking">
+                    <div class="row">
+                      <div class="col-sm-12">
+                        <h6 class="card-title card-title text-muted pb-2"><strong>{{SubItems.Queue}} </strong></h6>
+                      </div>
+                      <div class="col-sm text-center font-weight-bolder">
+                        <h4 class="text-secondary font-weight-bolder">{{SubItems.rangeCount}}</h4>
+                        <small class="font-weight-bold text-muted">Total Count</small>
+                      </div>
+                      <div class="col-sm text-center font-weight-bolder">
+                        <h4 class="text-secondary font-weight-bolder"
+                          [ngClass]="{'text-success' : SubItems.rangeAvgEfforts <= SubItems.overallAvgEfforts, 'text-danger' : SubItems.rangeAvgEfforts > SubItems.overallAvgEfforts }">
+                          {{SubItems.rangeAvgTimeToAcknowledge | number : '1.2-2'}}</h4>
+                        <small class="font-weight-bold text-muted">Avg Time to Acknowledge (In Days)</small>
+                      </div>
+                      <div class="col-sm text-center font-weight-bolder">
+                        <h4 class="text-secondary font-weight-bolder">{{SubItems.rangeAvgTimeToAssign | number : '1.2-2'}}</h4>
+                        <small class="font-weight-bold text-muted">Avg Time to Assign (In Days)</small>
+                      </div>
+                      <div class="col-sm text-center font-weight-bolder">
+                        <h4 class="text-secondary font-weight-bolder"
+                          [ngClass]="{'text-success' : SubItems.rangeAvgDuration <= SubItems.overallAvgCycleTime, 'text-danger' : SubItems.rangeAvgDuration > SubItems.overallAvgCycleTime }">
+                          {{SubItems.rangeAvgTimeToComplete | number : '1.2-2'}}</h4>
+                        <small class="font-weight-bold text-muted">Avg Time to Complete (In Days)</small>
+                      </div>
+                      <div class="col-sm text-center font-weight-bolder">
+                        <h4 class="text-secondary font-weight-bolder">{{SubItems.rangeAvgTotalTimeToComplete | number :
+                          '1.2-2'}}</h4>
+                        <small class="font-weight-bold text-muted">Total Avg Cycle Time (In Days)</small>
+                      </div>
+                    </div>
+                  </li>
+                </ul>
+                <div class="text-right"><strong><small class="text-muted" *ngIf="varGroup.StartDate && varGroup.EndDate">
+                  The above statistics have calculated for the period starting from {{varGroup.StartDate | date}} to
+                  {{varGroup.EndDate | date}}</small></strong>
+                </div>
+              </div>
+            </div>
+        </div>
+    </zen-contentcard>
+    <zen-contentcard additionalCSS="bg-white">
+      <div class="row g-2">
+          <div class="col-md-12  p-4 my-3">
+            <span class="modulename float-end">Summary Breakdown By Request Category</span>
+          </div>
+          <div class="col-md-12">
+            <div class="card-body">
+              <ul class="list-group">
+                <li class="list-group-item p-1" *ngFor="let SubItems of varGroup.RequestsBenchmarking">
+                  <div class="row">
+                    <div class="col-sm-12">
+                      <h6 class="card-title card-title text-muted pb-2"><strong>{{SubItems.RequestType}} </strong></h6>
+                    </div>
+                    <div class="col-sm text-center font-weight-bolder">
+                      <h4 class="text-secondary font-weight-bolder">{{SubItems.rangeCount}}</h4>
+                      <small class="font-weight-bold text-muted">Total Count</small>
+                    </div>
+                    <div class="col-sm text-center font-weight-bolder">
+                      <h4 class="text-secondary font-weight-bolder">{{SubItems.rangeSum}}</h4>
+                      <small class="font-weight-bold text-muted">Total (In Hrs)</small>
+                    </div>
+                    <div class="col-sm text-center font-weight-bolder">
+                      <h4 class="text-secondary font-weight-bolder"
+                        [ngClass]="{'text-success' : SubItems.rangeAvgEfforts <= SubItems.overallAvgEfforts, 'text-danger' : SubItems.rangeAvgEfforts > SubItems.overallAvgEfforts }">
+                        {{SubItems.rangeAvgEfforts | number : '1.2-2'}}</h4>
+                      <small class="font-weight-bold text-muted">Avg (In Hrs)</small>
+                    </div>
+                    <div class="col-sm text-center font-weight-bolder">
+                      <h4 class="text-secondary font-weight-bolder"
+                        [ngClass]="{'text-success' : SubItems.rangeAvgDuration <= SubItems.overallAvgCycleTime, 'text-danger' : SubItems.rangeAvgDuration > SubItems.overallAvgCycleTime }">
+                        {{SubItems.rangeAvgDuration | number : '1.2-2'}}</h4>
+                      <small class="font-weight-bold text-muted">Avg Cycle Time (In Days)</small>
+                    </div>
+                    <div class="col-sm text-center font-weight-bolder">
+                      <h4 class="text-secondary font-weight-bolder">{{SubItems.overallAvgEfforts | number : '1.2-2'}}</h4>
+                      <small class="font-weight-bold text-muted">Overall Benchmarking Avg (In Hrs)</small>
+                    </div>
+                    <!-- <div class="col-sm text-center font-weight-bolder">
+                      <h4 class="text-secondary font-weight-bolder">{{SubItems.overallAvgCycleTime | number : '1.2-2'}}</h4>
+                      <small class="font-weight-bold text-muted">Overall Avg Cycle Time (In Days)</small>
+                    </div> -->
+                  </div>
+                </li>
+              </ul>
+              <div class="text-right"><strong><small class="text-muted" *ngIf="varGroup.StartDate && varGroup.EndDate">
+                    The above statistics have calculated for the period starting from {{varGroup.StartDate | date}} to
+                    {{varGroup.EndDate | date}}</small></strong>
+              </div>
+            </div>
+          </div>
+      </div>
+  </zen-contentcard>
+</ng-template>
+<ng-template #formContent>
+  <zen-form (close)="onClose()" (submit)="onSubmit()" additionalCSS="bg-white" 
+  [title]="actionLogForm.value.Title" [id]="actionLogForm.value.Id" moduleName="Action Log">
+    <zen-table [columns]="tableColumns" [data]="varGroup.userOpenRequests | filterCol:'Title': varGroup.Category | filterCol:'BusinessUnit': varGroup.BusinessUnit | filter: varGroup.searchText | formatDate:'SubmittedDate' | user: 'Requestor' | user: 'SourcingManager'" [pageSize]="10"></zen-table>
+  </zen-form>
+</ng-template>

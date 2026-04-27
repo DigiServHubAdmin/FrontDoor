@@ -1,0 +1,113 @@
+<ng-container #container></ng-container>
+<ng-template #defaultContent>
+    <zen-summarycard [SummaryItems]="varGroup.summaryItems" additionalCSS="mt-0"></zen-summarycard>
+    <zen-contentcard additionalCSS="bg-white">
+        <div class="row">
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" routerLink="../Home" >
+                    <zen-icon [iconName]="'home'" role="button" [size]="30" aria-label="home"></zen-icon>
+                    <div class="zen-btn-text">Home</div>
+                </button>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <!-- <button class="zen-btn zen-btn-primary" type="button" (click)="createRequest()">
+                    <zen-icon [iconName]="'submit'" role="button" [size]="30" aria-label="sumit"></zen-icon>
+                    <div class="zen-btn-text">ADD</div>
+                </button> -->
+            </div>
+            <div class="col-md-4 text-center align-self-center">
+            </div>
+            <div class="col-md-3">
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label for="searchText" class="small text-muted">Search</label>
+                    <input class="form-control form-control-sm" id="searchText" [(ngModel)]="varGroup.searchText" autocomplete="off">
+                </div>
+            </div>
+            <div class="col-md-1 text-center align-self-center">
+                <button class="zen-btn zen-btn-primary" type="button" (click)="ngOnInit()">
+                    <zen-icon [iconName]="'refresh'" role="button" [size]="30" aria-label="refresh"></zen-icon>
+                    <div class="zen-btn-text">Refresh</div>
+                </button>
+            </div>
+        </div>
+    </zen-contentcard>
+    <zen-contentcard additionalCSS="bg-white">
+
+
+        <div class="row row-cols-md-3 p-4">
+            <div class="col-md p-2" *ngFor="let Items of varGroup?.activeBulletins | filter: varGroup.searchText">
+                <div class="lexCard">
+                    <img onerror="this.src='./assets/icon/default.svg';" *ngIf="Items?.Attachments"
+                        src="https://ourcloud.sharepoint.com/{{Items.AttachmentFiles[0]?.ServerRelativeUrl}}"
+                        class="card-img-top" alt="...">
+                    <div class="card-body" (click)="loadRequestForm(Items)" data-bs-toggle="modal" data-bs-target="#bulletinModal" role="button">
+                        <h6 class="card-title text-muted text-truncate mb-2"><strong>{{Items.Title}}</strong>
+                        </h6>
+                        <p class="card-text bulletinBody">{{Items.Message}}</p>
+                        <div class="text-right"><strong><small class="text-muted">{{Items.AnnouncementType}} |
+                                    {{Items.EventDate | date}}</small></strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </zen-contentcard>
+</ng-template>
+<ng-template #formContent>
+
+</ng-template>
+<div class="modal fade" id="bulletinModal" tabindex="-1" aria-labelledby="bulletinModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content zen-card bg-white">
+            <div class="modal-body zen-card-body">               
+                <div class="container">
+                    <div class="row" *ngIf="varGroup.NewsCastItemDetails?.Attachments">
+                        <img src="https://ourcloud.sharepoint.com/{{varGroup.NewsCastItemDetails.AttachmentFiles[0]?.ServerRelativeUrl}}"
+                            class="card-img-top rounded" alt="...">
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="form-group col-md-12 text-center text-secondary">
+                            <div class="h4 font-weight-bold ">{{varGroup.NewsCastItemDetails.Title}}</div>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="Region">Region</label>
+                            <span class="form-control form-control-sm border px-1">{{varGroup.NewsCastItemDetails.Region}}</span>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="AnnouncementType">Announcement Type</label>
+                            <span class="form-control form-control-sm border px-1">{{varGroup.NewsCastItemDetails.AnnouncementType}}</span>
+                        </div>
+                        <div class="form-group col-md-4" *ngIf="varGroup.NewsCastItemDetails.EventDate">
+                            <label for="EventDate">Event Date</label>
+                            <span class="form-control form-control-sm border px-1">{{varGroup.NewsCastItemDetails?.EventDate | date}}</span>
+                        </div>
+                        <div class="form-group col-md-12" *ngIf="varGroup.NewsCastItemDetails.Hyperlink">
+                            <label for="Hyperlink">Hyperlink</label>
+                            <span class="form-control form-control-sm border px-1 text-truncate"><a class="text-secondary alert-link"
+                                    target="_blank"
+                                    href={{varGroup.NewsCastItemDetails.Hyperlink}}>{{varGroup.NewsCastItemDetails.Hyperlink}}</a></span>
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label for="Message">Message</label>
+                            <textarea class="form-control border" rows="15" id="Message"
+                                readonly>{{varGroup.NewsCastItemDetails.Message}}</textarea>
+                        </div>
+                        <div class="form-group col-md-12 text-right">
+                            <span class="small text-muted">Published on {{varGroup.NewsCastItemDetails.Created | date}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 p-4 text-end">
+                <button class="zen-btn zen-btn-danger" type="button" data-bs-dismiss="modal">
+                    <zen-icon class="zen-btn-icon" iconName="back" [size]=25></zen-icon>
+                    <div class="zen-btn-text">Close</div>
+                </button>
+            </div>
+      </div>
+    </div>
+</div>
+
+

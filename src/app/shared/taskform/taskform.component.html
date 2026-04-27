@@ -1,0 +1,54 @@
+<div class="modal fade" id="zenTaskFormDialog" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    role="dialog" aria-labelledby="zenConfirmDialogLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content zen-card bg-white" [formGroup]="_taskForm">
+            <div class="modal-header">
+                <span class="zen-card-title" *ngIf="_taskForm.value.Id">{{_taskForm.value.Title}}</span>
+            </div>
+            <div class="modal-body zen-card-body">
+                <div class="row g-2">
+                    <zen-input class="col-md-6" controlKey="Title" controlKL="Task Title"></zen-input>
+                    <zen-input class="col-md-3" controlKey="DueDate" controlKL="Due Date" controlType="date"></zen-input>
+                    <zen-select class="col-md-3" controlKey="UserType" controlKL="User Type" [controlSource]="common.dd.TaskUserType"></zen-select>
+                    <zen-textarea class="col-md-12" controlKey="Description" controlKL="Task Description"></zen-textarea>
+                    <zen-user class="col-md-4" controlKey="AssignedTo" controlKL="Assigned To"></zen-user>
+                    <zen-select class="col-md-4" controlKey="Status" controlKL="Status" [controlSource]="common.dd.TaskStatus" (change)="onChangeTaskStatus()"></zen-select>
+                    <!-- <zen-input class="col-md-4" controlKey="StartDate" controlKL="Start Date" controlType="date" *ngIf="_taskForm.value.Status === 'In Progress' || _taskForm.value.Status === 'Completed'"></zen-input>
+                    <zen-input class="col-md-4" controlKey="CompletedDate" controlKL="Completed Date" controlType="date" *ngIf="_taskForm.value.Status === 'Completed'"></zen-input> -->
+                    <div class="col-md-4" *ngIf="_taskForm.value.Status === 'In Progress' || _taskForm.value.Status === 'Completed'">
+                        <div class="form-floating">
+                            <span class="form-control" id="StartDate">{{_taskForm.value.StartDate | date : 'medium'}}</span>
+                            <label for="StartDate">Start Date</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4" *ngIf="_taskForm.value.Status === 'Completed'">
+                        <div class="form-floating">
+                            <span class="form-control" id="CompletedDate">{{_taskForm.value.CompletedDate | date : 'medium'}}</span>
+                            <label for="CompletedDate">Completed Date</label>
+                        </div>
+                    </div>
+                    <zen-textarea class="col-md-12" controlKey="Notes" controlKL="Closure Comments" *ngIf="_taskForm.value.Status === 'Completed'"></zen-textarea>
+                </div>
+            </div>
+            <!-- <div class="col-12 p-4 text-end"></div> -->
+            <div class="col-12 p-4 text-end">
+                <button class="zen-btn zen-btn-danger float-start" type="button" (click)="deleteTask()">
+                    <zen-icon class="zen-btn-icon" iconName="delete" [size]=25></zen-icon>
+                    <div class="zen-btn-text">Delete Task</div>
+                </button>
+
+                <button class="zen-btn zen-btn-danger" type="button" (click)="confirm(false)">
+                    <zen-icon class="zen-btn-icon" iconName="back" [size]=25></zen-icon>
+                    <div class="zen-btn-text">Close</div>
+                </button>
+                <button class="zen-btn zen-btn-primary" type="button" (click)="onSubmit()">
+                    <zen-icon class="zen-btn-icon" iconName="submit" [size]=25></zen-icon>
+                    <div class="zen-btn-text">
+                        <span *ngIf="!_taskForm.value.Id">Submit</span>
+                        <span *ngIf="_taskForm.value.Id">Update</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
